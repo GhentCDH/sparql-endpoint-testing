@@ -1,0 +1,67 @@
+# sampo template: hierarchicalFacetValuesQuery (SparqlQueriesGeneral.js) — genre facet.
+# <HIERARCHY> expanded for maxHierarchyLevel 3 with parentProperty skos:broader.
+# Features: UNION-depth property paths, OPTIONAL parent, GROUP BY, COUNT(DISTINCT),
+#           BIND/COALESCE, MISSING_VALUE branch.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?id ?prefLabel ?selected ?parent ?instanceCount {
+  {
+    {
+      SELECT DISTINCT (count(DISTINCT ?instance) as ?instanceCount) ?id ?parent ?selected {
+        # facet values that return results
+        {
+          {
+            ?instance ex:genre ?id .
+          }
+          UNION
+          {
+            ?instance ex:genre/skos:broader ?id .
+          }
+          UNION
+          {
+            ?instance ex:genre/skos:broader/skos:broader ?id .
+          }
+
+          VALUES ?facetClass { ex:Book }
+          ?instance a ?facetClass .
+
+          OPTIONAL { ?id skos:broader ?parent_ }
+          BIND(COALESCE(?parent_, '0') as ?parent)
+
+          OPTIONAL {
+            VALUES ?id { exd:genre_scifi }
+            BIND(true AS ?selected_)
+          }
+        }
+        BIND(COALESCE(?selected_, false) as ?selected)
+      }
+      GROUP BY ?id ?parent ?selected
+    }
+    FILTER(BOUND(?id))
+    OPTIONAL {
+      ?id skos:prefLabel ?prefLabel_
+    }
+    BIND(COALESCE(STR(?prefLabel_), STR(?id)) AS ?prefLabel)
+  }
+  UNION
+  {
+    # 'Unknown' facet value for results with no genre
+    {
+      SELECT DISTINCT (count(DISTINCT ?instance) as ?instanceCount) {
+        VALUES ?facetClass { ex:Book }
+        ?instance a ?facetClass .
+        FILTER NOT EXISTS {
+          ?instance ex:genre [] .
+        }
+      }
+    }
+    FILTER(?instanceCount > 0)
+    BIND(IRI("http://ldf.fi/MISSING_VALUE") AS ?id)
+    BIND('0' as ?parent)
+    BIND(false as ?selected)
+  }
+}
+ORDER BY desc(?instanceCount)

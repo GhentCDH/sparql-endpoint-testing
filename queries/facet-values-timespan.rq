@@ -1,0 +1,25 @@
+# sampo template: facetValuesQueryTimespan (SparqlQueriesGeneral.js).
+# Shape: min start / max end of the timespan facet. Features: twin MIN/MAX sub-SELECTs.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?min ?max {
+  {
+    SELECT (MIN(?start) AS ?min) {
+      ?instance ex:timespan ?timespan .
+      VALUES ?facetClass { ex:Book }
+      ?instance a ?facetClass .
+      ?timespan ex:begin ?start .
+    }
+  }
+  {
+    SELECT (MAX(?end) AS ?max) {
+      ?instance ex:timespan ?timespan .
+      VALUES ?facetClass { ex:Book }
+      ?instance a ?facetClass .
+      ?timespan ex:end ?end .
+    }
+  }
+}

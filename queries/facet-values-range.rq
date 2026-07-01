@@ -1,0 +1,11 @@
+# sampo template: facetValuesRange (SparqlQueriesGeneral.js) — integer (year) facet.
+# Shape: min/max of a numeric property. Features: MIN/MAX aggregates, VALUES.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (MIN(?value) AS ?min) (MAX(?value) AS ?max) {
+  ?instance ex:year ?value .
+  VALUES ?facetClass { ex:Book }
+  ?instance a ?facetClass .
+}

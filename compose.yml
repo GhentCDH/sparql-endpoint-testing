@@ -1,0 +1,179 @@
+name: sampo-sparql-engine-tests
+
+# SPARQL engines for compatibility testing of sampo-ui's generated queries.
+# Data is loaded after startup by ./load-data.sh (except QLever, which builds an index
+# from the mounted TTL at startup, and Comunica, which queries the file directly).
+#
+# Endpoints (from the host):
+#   fuseki        http://localhost:3030/ds/sparql         (union default graph; load into a named graph)
+#   oxigraph      http://localhost:7878/query
+#   blazegraph    http://localhost:9999/blazegraph/namespace/kb/sparql
+#   qlever        http://localhost:7001/
+#   comunica      http://localhost:3000/sparql
+#   virtuoso      http://localhost:8890/sparql            (data in graph http://example.org/graph)
+#   ontop-sqlite  http://localhost:8090/sparql            (virtual: SQLite + .obda mapping, no load)
+#   ontop-pg      http://localhost:8091/sparql            (virtual: PostgreSQL + same .obda mapping)
+#
+# The two Ontop endpoints prove the SAME mapping over the SAME data against two relational
+# backends: they isolate which sampo query-shape gaps are Ontop-wide vs. SQLite-specific.
+
+services:
+  fuseki:
+    image: secoresearch/fuseki:latest
+    environment:
+      ENABLE_DATA_WRITE: "true"
+      ENABLE_UPDATE: "true"
+      ENABLE_UPLOAD: "true"
+      QUERY_TIMEOUT: "20000"
+    ports:
+      - "3030:3030"
+
+  oxigraph:
+    image: ghcr.io/oxigraph/oxigraph:0.4.4
+    command: ["serve", "--location", "/data", "--bind", "0.0.0.0:7878"]
+    ports:
+      - "7878:7878"
+
+  blazegraph:
+    image: nawer/blazegraph:latest
+    ports:
+      - "9999:9999"
+
+  # QLever needs a prebuilt index. Step 1: build it into a shared volume, then exit.
+  qlever-index:
+    image: adfreiburg/qlever:latest
+    user: root            # write the index into the (root-owned) named volume
+    entrypoint: ["qlever-index"]
+    command: ["-i", "/index/books", "-f", "/input/data.ttl", "-F", "ttl", "--parallel-parsing", "false"]
+    volumes:
+      - ./data:/input:ro
+      - qlever_index:/index
+
+  # Step 2: serve the index built above.
+  qlever:
+    image: adfreiburg/qlever:latest
+    user: root
+    entrypoint: ["qlever-server"]
+    command: ["-i", "/index/books", "-p", "7001", "-j", "4"]
+    ports:
+      - "7001:7001"
+    volumes:
+      - qlever_index:/index
+    depends_on:
+      qlever-index:
+        condition: service_completed_successfully
+
+  comunica:
+    # query-sparql-file bundles the local-file RDF source actor that plain query-sparql lacks.
+    image: comunica/query-sparql-file:latest
+    entrypoint: ["node", "./bin/http.js"]
+    command: ["file:///data/data.ttl", "-p", "3000"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/data:ro
+
+  virtuoso:
+    image: openlink/virtuoso-opensource-7:latest
+    environment:
+      DBA_PASSWORD: dba
+      VIRT_Parameters_DirsAllowed: ., /opt/virtuoso-opensource/vad, /data
+    ports:
+      - "8890:8890"
+      - "1111:1111"
+    volumes:
+      - ./data:/data:ro
+
+  # Ontop = Virtual Knowledge Graph: it does NOT store triples, it maps a relational SQLite
+  # DB to RDF and translates incoming SPARQL to SQL. Step 1: build the SQLite DB from the
+  # generated data.sql and fetch the sqlite-jdbc driver into a shared volume, then exit.
+  sqlite-init:
+    image: alpine:3.20
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        apk add --no-cache sqlite curl >/dev/null
+        rm -f /shared/data.db
+        sqlite3 /shared/data.db < /sql/data.sql
+        curl -fsSL -o /shared/sqlite-jdbc-3.45.3.0.jar https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.45.3.0/sqlite-jdbc-3.45.3.0.jar
+        echo 'sqlite-init done:'; ls -la /shared
+    volumes:
+      - ./ontop:/sql:ro
+      - ontop_shared:/shared
+
+  # Step 2: serve a SPARQL endpoint over the SQLite DB via the .obda mapping.
+  # The shared volume is mounted at /opt/ontop/jdbc, where Ontop discovers the driver jar;
+  # the DB file lives there too and jdbc.url points at it.
+  ontop:
+    image: ontop/ontop:latest
+    environment:
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mapping.obda
+      ONTOP_PROPERTIES_FILE: /opt/ontop/input/ontop.properties
+      ONTOP_CORS_ALLOWED_ORIGINS: "*"
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./ontop/input:/opt/ontop/input:ro
+      - ontop_shared:/opt/ontop/jdbc
+    depends_on:
+      sqlite-init:
+        condition: service_completed_successfully
+
+  # --- Second Ontop backend: PostgreSQL instead of SQLite -----------------------
+  # A real relational DBMS behind the SAME .obda mapping. Postgres implements REGEXP,
+  # compound SELECT + LIMIT, a native DATE type, and won't overflow on the large SQL
+  # Ontop generates — so it clears the SQLite-specific gaps while keeping the Ontop-wide
+  # ones (e.g. arbitrary-length property paths), which is exactly what we want to observe.
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ontop
+      POSTGRES_PASSWORD: ontop
+      POSTGRES_DB: books
+    # data.pg.sql is auto-run by the postgres entrypoint on first init (empty data dir).
+    volumes:
+      - ./ontop/data.pg.sql:/docker-entrypoint-initdb.d/data.pg.sql:ro
+    healthcheck:
+      # "healthy" only once the init script has created + populated books (avoids the
+      # postgres first-boot race where the server is briefly up before init finishes).
+      test: ["CMD-SHELL", "psql -U ontop -d books -tAc 'SELECT count(*) FROM books' | grep -qx 270 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  # Fetch the PostgreSQL JDBC driver into a shared volume Ontop mounts at /opt/ontop/jdbc.
+  pg-driver:
+    image: alpine:3.20
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        apk add --no-cache curl >/dev/null
+        curl -fsSL -o /shared/postgresql-42.7.4.jar https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar
+        echo 'pg-driver done:'; ls -la /shared
+    volumes:
+      - ontop_pg_shared:/shared
+
+  ontop-pg:
+    image: ontop/ontop:latest
+    environment:
+      ONTOP_MAPPING_FILE: /opt/ontop/input/mapping.obda
+      ONTOP_PROPERTIES_FILE: /opt/ontop/input/ontop-pg.properties
+      ONTOP_CORS_ALLOWED_ORIGINS: "*"
+    ports:
+      - "8091:8080"
+    volumes:
+      - ./ontop/input:/opt/ontop/input:ro
+      - ontop_pg_shared:/opt/ontop/jdbc
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pg-driver:
+        condition: service_completed_successfully
+
+volumes:
+  qlever_index:
+  ontop_shared:
+  ontop_pg_shared:

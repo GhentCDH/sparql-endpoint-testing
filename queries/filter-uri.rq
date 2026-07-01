@@ -1,0 +1,15 @@
+# sampo filter: uriFilter, hierarchical "select also subconcepts" variant (Filters.js).
+# Counts books whose genre is "Fiction" OR any descendant of it.
+# Features: VALUES + property path predicate/parentProperty* .
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  VALUES ?genreFilter { exd:genre_fiction }
+  ?id ex:genre/skos:broader* ?genreFilter .
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}

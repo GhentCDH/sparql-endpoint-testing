@@ -1,0 +1,16 @@
+# sampo filter: textFilter, Jena full-text index mode (Filters.js). VENDOR-ONLY.
+# Uses the Apache Jena text:query operator — only works on a Fuseki instance configured
+# with a jena-text index assembler (NOT configured in this harness), so it is expected to
+# FAIL on every engine here. Present to document the portability gap.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX text: <http://jena.apache.org/text#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  ?id text:query ( skos:prefLabel 'Book' 1000 ) .
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}

@@ -1,0 +1,2451 @@
+@prefix ex:   <http://example.org/ontology#> .
+@prefix exd:  <http://example.org/data/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- Genres (hierarchical via skos:broader) ----
+exd:genre_fiction a ex:Genre ; skos:prefLabel "Fiction" .
+exd:genre_nonfiction a ex:Genre ; skos:prefLabel "Non-fiction" .
+exd:genre_poetry a ex:Genre ; skos:prefLabel "Poetry" .
+exd:genre_scifi a ex:Genre ; skos:prefLabel "Science fiction" ; skos:broader exd:genre_fiction .
+exd:genre_fantasy a ex:Genre ; skos:prefLabel "Fantasy" ; skos:broader exd:genre_fiction .
+exd:genre_mystery a ex:Genre ; skos:prefLabel "Mystery" ; skos:broader exd:genre_fiction .
+exd:genre_romance a ex:Genre ; skos:prefLabel "Romance" ; skos:broader exd:genre_fiction .
+exd:genre_historical a ex:Genre ; skos:prefLabel "Historical fiction" ; skos:broader exd:genre_fiction .
+exd:genre_cyberpunk a ex:Genre ; skos:prefLabel "Cyberpunk" ; skos:broader exd:genre_scifi .
+exd:genre_spaceopera a ex:Genre ; skos:prefLabel "Space opera" ; skos:broader exd:genre_scifi .
+exd:genre_highfantasy a ex:Genre ; skos:prefLabel "High fantasy" ; skos:broader exd:genre_fantasy .
+exd:genre_urbanfantasy a ex:Genre ; skos:prefLabel "Urban fantasy" ; skos:broader exd:genre_fantasy .
+exd:genre_biography a ex:Genre ; skos:prefLabel "Biography" ; skos:broader exd:genre_nonfiction .
+exd:genre_science a ex:Genre ; skos:prefLabel "Popular science" ; skos:broader exd:genre_nonfiction .
+exd:genre_history a ex:Genre ; skos:prefLabel "History" ; skos:broader exd:genre_nonfiction .
+
+# ---- Authors ----
+exd:author_001 a ex:Author ; skos:prefLabel "Author 001" .
+exd:author_002 a ex:Author ; skos:prefLabel "Author 002" .
+exd:author_003 a ex:Author ; skos:prefLabel "Author 003" .
+exd:author_004 a ex:Author ; skos:prefLabel "Author 004" .
+exd:author_005 a ex:Author ; skos:prefLabel "Author 005" .
+exd:author_006 a ex:Author ; skos:prefLabel "Author 006" .
+exd:author_007 a ex:Author ; skos:prefLabel "Author 007" .
+exd:author_008 a ex:Author ; skos:prefLabel "Author 008" .
+exd:author_009 a ex:Author ; skos:prefLabel "Author 009" .
+exd:author_010 a ex:Author ; skos:prefLabel "Author 010" .
+exd:author_011 a ex:Author ; skos:prefLabel "Author 011" .
+exd:author_012 a ex:Author ; skos:prefLabel "Author 012" .
+exd:author_013 a ex:Author ; skos:prefLabel "Author 013" .
+exd:author_014 a ex:Author ; skos:prefLabel "Author 014" .
+exd:author_015 a ex:Author ; skos:prefLabel "Author 015" .
+exd:author_016 a ex:Author ; skos:prefLabel "Author 016" .
+exd:author_017 a ex:Author ; skos:prefLabel "Author 017" .
+exd:author_018 a ex:Author ; skos:prefLabel "Author 018" .
+exd:author_019 a ex:Author ; skos:prefLabel "Author 019" .
+exd:author_020 a ex:Author ; skos:prefLabel "Author 020" .
+exd:author_021 a ex:Author ; skos:prefLabel "Author 021" .
+exd:author_022 a ex:Author ; skos:prefLabel "Author 022" .
+exd:author_023 a ex:Author ; skos:prefLabel "Author 023" .
+exd:author_024 a ex:Author ; skos:prefLabel "Author 024" .
+exd:author_025 a ex:Author ; skos:prefLabel "Author 025" .
+exd:author_026 a ex:Author ; skos:prefLabel "Author 026" .
+exd:author_027 a ex:Author ; skos:prefLabel "Author 027" .
+exd:author_028 a ex:Author ; skos:prefLabel "Author 028" .
+exd:author_029 a ex:Author ; skos:prefLabel "Author 029" .
+exd:author_030 a ex:Author ; skos:prefLabel "Author 030" .
+
+# ---- Places (with WGS84 coordinates) ----
+exd:place_001 a ex:Place ; skos:prefLabel "London" ; geo:lat "51.5074"^^xsd:decimal ; geo:long "-0.1278"^^xsd:decimal .
+exd:place_002 a ex:Place ; skos:prefLabel "Paris" ; geo:lat "48.8566"^^xsd:decimal ; geo:long "2.3522"^^xsd:decimal .
+exd:place_003 a ex:Place ; skos:prefLabel "Berlin" ; geo:lat "52.52"^^xsd:decimal ; geo:long "13.405"^^xsd:decimal .
+exd:place_004 a ex:Place ; skos:prefLabel "New York" ; geo:lat "40.7128"^^xsd:decimal ; geo:long "-74.006"^^xsd:decimal .
+exd:place_005 a ex:Place ; skos:prefLabel "Tokyo" ; geo:lat "35.6762"^^xsd:decimal ; geo:long "139.6503"^^xsd:decimal .
+exd:place_006 a ex:Place ; skos:prefLabel "Helsinki" ; geo:lat "60.1699"^^xsd:decimal ; geo:long "24.9384"^^xsd:decimal .
+exd:place_007 a ex:Place ; skos:prefLabel "Cairo" ; geo:lat "30.0444"^^xsd:decimal ; geo:long "31.2357"^^xsd:decimal .
+exd:place_008 a ex:Place ; skos:prefLabel "Sydney" ; geo:lat "-33.8688"^^xsd:decimal ; geo:long "151.2093"^^xsd:decimal .
+
+# ---- Books (the facet class) ----
+exd:book_001 a ex:Book ;
+    skos:prefLabel "Book 001" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1963 ;
+    ex:published "1963-07-08"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_001 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1972-12-31"^^xsd:date .
+exd:book_001 ex:timespan exd:span_001 .
+exd:book_002 a ex:Book ;
+    skos:prefLabel "Book 002" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1973 ;
+    ex:published "1973-03-15"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_002 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1980-12-31"^^xsd:date .
+exd:book_002 ex:timespan exd:span_002 .
+exd:book_003 a ex:Book ;
+    skos:prefLabel "Book 003" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1994 ;
+    ex:published "1994-01-08"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_003 a ex:Timespan ; ex:begin "1994-01-01"^^xsd:date ; ex:end "1996-12-31"^^xsd:date .
+exd:book_003 ex:timespan exd:span_003 .
+exd:book_004 a ex:Book ;
+    skos:prefLabel "Book 004" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2013 ;
+    ex:published "2013-06-23"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_004 a ex:Timespan ; ex:begin "2013-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_004 ex:timespan exd:span_004 .
+exd:book_005 a ex:Book ;
+    skos:prefLabel "Book 005" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1968 ;
+    ex:published "1968-08-06"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_005 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1976-12-31"^^xsd:date .
+exd:book_005 ex:timespan exd:span_005 .
+exd:book_006 a ex:Book ;
+    skos:prefLabel "Book 006" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1971 ;
+    ex:published "1971-01-19"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_006 a ex:Timespan ; ex:begin "1971-01-01"^^xsd:date ; ex:end "1978-12-31"^^xsd:date .
+exd:book_006 ex:timespan exd:span_006 .
+exd:book_007 a ex:Book ;
+    skos:prefLabel "Book 007" ;
+    ex:genre exd:genre_history ;
+    ex:year 1982 ;
+    ex:published "1982-12-04"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_007 a ex:Timespan ; ex:begin "1982-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_007 ex:timespan exd:span_007 .
+exd:book_008 a ex:Book ;
+    skos:prefLabel "Book 008" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_science ;
+    ex:year 1955 ;
+    ex:published "1955-09-27"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_008 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1963-12-31"^^xsd:date .
+exd:book_008 ex:timespan exd:span_008 .
+exd:book_009 a ex:Book ;
+    skos:prefLabel "Book 009" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2024 ;
+    ex:published "2024-07-26"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_009 a ex:Timespan ; ex:begin "2024-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_009 ex:timespan exd:span_009 .
+exd:book_010 a ex:Book ;
+    skos:prefLabel "Book 010" ;
+    ex:author exd:author_011 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1972 ;
+    ex:published "1972-06-24"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_010 a ex:Timespan ; ex:begin "1972-01-01"^^xsd:date ; ex:end "1982-12-31"^^xsd:date .
+exd:book_010 ex:timespan exd:span_010 .
+exd:book_011 a ex:Book ;
+    skos:prefLabel "Book 011" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1957 ;
+    ex:published "1957-09-09"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_011 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_011 ex:timespan exd:span_011 .
+exd:book_012 a ex:Book ;
+    skos:prefLabel "Book 012" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2022 ;
+    ex:published "2022-03-20"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_012 a ex:Timespan ; ex:begin "2022-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_012 ex:timespan exd:span_012 .
+exd:book_013 a ex:Book ;
+    skos:prefLabel "Book 013" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1965 ;
+    ex:published "1965-08-25"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_013 a ex:Timespan ; ex:begin "1965-01-01"^^xsd:date ; ex:end "1973-12-31"^^xsd:date .
+exd:book_013 ex:timespan exd:span_013 .
+exd:book_014 a ex:Book ;
+    skos:prefLabel "Book 014" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1950 ;
+    ex:published "1950-09-18"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_014 a ex:Timespan ; ex:begin "1950-01-01"^^xsd:date ; ex:end "1960-12-31"^^xsd:date .
+exd:book_014 ex:timespan exd:span_014 .
+exd:book_015 a ex:Book ;
+    skos:prefLabel "Book 015" ;
+    ex:author exd:author_011 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1953 ;
+    ex:published "1953-09-20"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_015 a ex:Timespan ; ex:begin "1953-01-01"^^xsd:date ; ex:end "1956-12-31"^^xsd:date .
+exd:book_015 ex:timespan exd:span_015 .
+exd:book_016 a ex:Book ;
+    skos:prefLabel "Book 016" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_history ;
+    ex:year 1992 ;
+    ex:published "1992-12-05"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_016 a ex:Timespan ; ex:begin "1992-01-01"^^xsd:date ; ex:end "1998-12-31"^^xsd:date .
+exd:book_016 ex:timespan exd:span_016 .
+exd:book_017 a ex:Book ;
+    skos:prefLabel "Book 017" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_romance ;
+    ex:year 2001 ;
+    ex:published "2001-05-10"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_017 a ex:Timespan ; ex:begin "2001-01-01"^^xsd:date ; ex:end "2005-12-31"^^xsd:date .
+exd:book_017 ex:timespan exd:span_017 .
+exd:book_018 a ex:Book ;
+    skos:prefLabel "Book 018" ;
+    ex:author exd:author_012 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1967 ;
+    ex:published "1967-04-09"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_018 a ex:Timespan ; ex:begin "1967-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_018 ex:timespan exd:span_018 .
+exd:book_019 a ex:Book ;
+    skos:prefLabel "Book 019" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1959 ;
+    ex:published "1959-04-02"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_019 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_019 ex:timespan exd:span_019 .
+exd:book_020 a ex:Book ;
+    skos:prefLabel "Book 020" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_science ;
+    ex:year 2010 ;
+    ex:published "2010-06-05"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_020 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2016-12-31"^^xsd:date .
+exd:book_020 ex:timespan exd:span_020 .
+exd:book_021 a ex:Book ;
+    skos:prefLabel "Book 021" ;
+    ex:author exd:author_025 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1996 ;
+    ex:published "1996-10-06"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_021 a ex:Timespan ; ex:begin "1996-01-01"^^xsd:date ; ex:end "2002-12-31"^^xsd:date .
+exd:book_021 ex:timespan exd:span_021 .
+exd:book_022 a ex:Book ;
+    skos:prefLabel "Book 022" ;
+    ex:genre exd:genre_biography ;
+    ex:year 2013 ;
+    ex:published "2013-09-02"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_022 a ex:Timespan ; ex:begin "2013-01-01"^^xsd:date ; ex:end "2015-12-31"^^xsd:date .
+exd:book_022 ex:timespan exd:span_022 .
+exd:book_023 a ex:Book ;
+    skos:prefLabel "Book 023" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_history ;
+    ex:year 2011 ;
+    ex:published "2011-08-24"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_023 a ex:Timespan ; ex:begin "2011-01-01"^^xsd:date ; ex:end "2017-12-31"^^xsd:date .
+exd:book_023 ex:timespan exd:span_023 .
+exd:book_024 a ex:Book ;
+    skos:prefLabel "Book 024" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1976 ;
+    ex:published "1976-12-18"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_024 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1985-12-31"^^xsd:date .
+exd:book_024 ex:timespan exd:span_024 .
+exd:book_025 a ex:Book ;
+    skos:prefLabel "Book 025" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1998 ;
+    ex:published "1998-09-27"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_025 a ex:Timespan ; ex:begin "1998-01-01"^^xsd:date ; ex:end "2003-12-31"^^xsd:date .
+exd:book_025 ex:timespan exd:span_025 .
+exd:book_026 a ex:Book ;
+    skos:prefLabel "Book 026" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1953 ;
+    ex:published "1953-04-13"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_026 a ex:Timespan ; ex:begin "1953-01-01"^^xsd:date ; ex:end "1961-12-31"^^xsd:date .
+exd:book_026 ex:timespan exd:span_026 .
+exd:book_027 a ex:Book ;
+    skos:prefLabel "Book 027" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1988 ;
+    ex:published "1988-06-14"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_027 a ex:Timespan ; ex:begin "1988-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_027 ex:timespan exd:span_027 .
+exd:book_028 a ex:Book ;
+    skos:prefLabel "Book 028" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1970 ;
+    ex:published "1970-07-16"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_028 a ex:Timespan ; ex:begin "1970-01-01"^^xsd:date ; ex:end "1975-12-31"^^xsd:date .
+exd:book_028 ex:timespan exd:span_028 .
+exd:book_029 a ex:Book ;
+    skos:prefLabel "Book 029" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_history ;
+    ex:year 1955 ;
+    ex:published "1955-11-13"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_029 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1956-12-31"^^xsd:date .
+exd:book_029 ex:timespan exd:span_029 .
+exd:book_030 a ex:Book ;
+    skos:prefLabel "Book 030" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2002 ;
+    ex:published "2002-07-03"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_030 a ex:Timespan ; ex:begin "2002-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_030 ex:timespan exd:span_030 .
+exd:book_031 a ex:Book ;
+    skos:prefLabel "Book 031" ;
+    ex:author exd:author_020 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1989 ;
+    ex:published "1989-03-03"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_031 a ex:Timespan ; ex:begin "1989-01-01"^^xsd:date ; ex:end "1990-12-31"^^xsd:date .
+exd:book_031 ex:timespan exd:span_031 .
+exd:book_032 a ex:Book ;
+    skos:prefLabel "Book 032" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 2023 ;
+    ex:published "2023-01-12"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_032 a ex:Timespan ; ex:begin "2023-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_032 ex:timespan exd:span_032 .
+exd:book_033 a ex:Book ;
+    skos:prefLabel "Book 033" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_history ;
+    ex:year 2021 ;
+    ex:published "2021-04-15"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_033 a ex:Timespan ; ex:begin "2021-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_033 ex:timespan exd:span_033 .
+exd:book_034 a ex:Book ;
+    skos:prefLabel "Book 034" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1987 ;
+    ex:published "1987-10-16"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_034 a ex:Timespan ; ex:begin "1987-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_034 ex:timespan exd:span_034 .
+exd:book_035 a ex:Book ;
+    skos:prefLabel "Book 035" ;
+    ex:author exd:author_029 ;
+    ex:year 2007 ;
+    ex:published "2007-04-18"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_035 a ex:Timespan ; ex:begin "2007-01-01"^^xsd:date ; ex:end "2016-12-31"^^xsd:date .
+exd:book_035 ex:timespan exd:span_035 .
+exd:book_036 a ex:Book ;
+    skos:prefLabel "Book 036" ;
+    ex:author exd:author_024 ;
+    ex:genre exd:genre_science ;
+    ex:year 1980 ;
+    ex:published "1980-05-15"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_036 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1987-12-31"^^xsd:date .
+exd:book_036 ex:timespan exd:span_036 .
+exd:book_037 a ex:Book ;
+    skos:prefLabel "Book 037" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2022 ;
+    ex:published "2022-06-08"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_037 a ex:Timespan ; ex:begin "2022-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_037 ex:timespan exd:span_037 .
+exd:book_038 a ex:Book ;
+    skos:prefLabel "Book 038" ;
+    ex:author exd:author_016 ;
+    ex:genre exd:genre_biography ;
+    ex:year 2017 ;
+    ex:published "2017-07-14"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_038 a ex:Timespan ; ex:begin "2017-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_038 ex:timespan exd:span_038 .
+exd:book_039 a ex:Book ;
+    skos:prefLabel "Book 039" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1996 ;
+    ex:published "1996-09-15"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_039 a ex:Timespan ; ex:begin "1996-01-01"^^xsd:date ; ex:end "1998-12-31"^^xsd:date .
+exd:book_039 ex:timespan exd:span_039 .
+exd:book_040 a ex:Book ;
+    skos:prefLabel "Book 040" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 2012 ;
+    ex:published "2012-09-03"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_040 a ex:Timespan ; ex:begin "2012-01-01"^^xsd:date ; ex:end "2015-12-31"^^xsd:date .
+exd:book_040 ex:timespan exd:span_040 .
+exd:book_041 a ex:Book ;
+    skos:prefLabel "Book 041" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 2018 ;
+    ex:published "2018-11-10"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_041 a ex:Timespan ; ex:begin "2018-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_041 ex:timespan exd:span_041 .
+exd:book_042 a ex:Book ;
+    skos:prefLabel "Book 042" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2004 ;
+    ex:published "2004-07-14"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_042 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2006-12-31"^^xsd:date .
+exd:book_042 ex:timespan exd:span_042 .
+exd:book_043 a ex:Book ;
+    skos:prefLabel "Book 043" ;
+    ex:author exd:author_015 ;
+    ex:year 1958 ;
+    ex:published "1958-01-01"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_043 a ex:Timespan ; ex:begin "1958-01-01"^^xsd:date ; ex:end "1961-12-31"^^xsd:date .
+exd:book_043 ex:timespan exd:span_043 .
+exd:book_044 a ex:Book ;
+    skos:prefLabel "Book 044" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1975 ;
+    ex:published "1975-08-01"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_044 a ex:Timespan ; ex:begin "1975-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_044 ex:timespan exd:span_044 .
+exd:book_045 a ex:Book ;
+    skos:prefLabel "Book 045" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1960 ;
+    ex:published "1960-01-22"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_045 a ex:Timespan ; ex:begin "1960-01-01"^^xsd:date ; ex:end "1969-12-31"^^xsd:date .
+exd:book_045 ex:timespan exd:span_045 .
+exd:book_046 a ex:Book ;
+    skos:prefLabel "Book 046" ;
+    ex:author exd:author_008 ;
+    ex:year 1963 ;
+    ex:published "1963-02-16"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_046 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1966-12-31"^^xsd:date .
+exd:book_046 ex:timespan exd:span_046 .
+exd:book_047 a ex:Book ;
+    skos:prefLabel "Book 047" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1995 ;
+    ex:published "1995-07-06"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_047 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "2001-12-31"^^xsd:date .
+exd:book_047 ex:timespan exd:span_047 .
+exd:book_048 a ex:Book ;
+    skos:prefLabel "Book 048" ;
+    ex:author exd:author_001 ;
+    ex:year 1993 ;
+    ex:published "1993-04-02"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_048 a ex:Timespan ; ex:begin "1993-01-01"^^xsd:date ; ex:end "2001-12-31"^^xsd:date .
+exd:book_048 ex:timespan exd:span_048 .
+exd:book_049 a ex:Book ;
+    skos:prefLabel "Book 049" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1963 ;
+    ex:published "1963-08-15"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_049 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1972-12-31"^^xsd:date .
+exd:book_049 ex:timespan exd:span_049 .
+exd:book_050 a ex:Book ;
+    skos:prefLabel "Book 050" ;
+    ex:author exd:author_001 ;
+    ex:year 1965 ;
+    ex:published "1965-06-15"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_050 a ex:Timespan ; ex:begin "1965-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_050 ex:timespan exd:span_050 .
+exd:book_051 a ex:Book ;
+    skos:prefLabel "Book 051" ;
+    ex:author exd:author_001 ;
+    ex:year 2012 ;
+    ex:published "2012-05-06"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_051 a ex:Timespan ; ex:begin "2012-01-01"^^xsd:date ; ex:end "2020-12-31"^^xsd:date .
+exd:book_051 ex:timespan exd:span_051 .
+exd:book_052 a ex:Book ;
+    skos:prefLabel "Book 052" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1952 ;
+    ex:published "1952-11-11"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_052 a ex:Timespan ; ex:begin "1952-01-01"^^xsd:date ; ex:end "1955-12-31"^^xsd:date .
+exd:book_052 ex:timespan exd:span_052 .
+exd:book_053 a ex:Book ;
+    skos:prefLabel "Book 053" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2017 ;
+    ex:published "2017-10-19"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_053 a ex:Timespan ; ex:begin "2017-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_053 ex:timespan exd:span_053 .
+exd:book_054 a ex:Book ;
+    skos:prefLabel "Book 054" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1985 ;
+    ex:published "1985-06-17"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_054 a ex:Timespan ; ex:begin "1985-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_054 ex:timespan exd:span_054 .
+exd:book_055 a ex:Book ;
+    skos:prefLabel "Book 055" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 2004 ;
+    ex:published "2004-12-08"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_055 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2014-12-31"^^xsd:date .
+exd:book_055 ex:timespan exd:span_055 .
+exd:book_056 a ex:Book ;
+    skos:prefLabel "Book 056" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1983 ;
+    ex:published "1983-06-22"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_056 a ex:Timespan ; ex:begin "1983-01-01"^^xsd:date ; ex:end "1991-12-31"^^xsd:date .
+exd:book_056 ex:timespan exd:span_056 .
+exd:book_057 a ex:Book ;
+    skos:prefLabel "Book 057" ;
+    ex:author exd:author_027 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1950 ;
+    ex:published "1950-11-02"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_057 a ex:Timespan ; ex:begin "1950-01-01"^^xsd:date ; ex:end "1955-12-31"^^xsd:date .
+exd:book_057 ex:timespan exd:span_057 .
+exd:book_058 a ex:Book ;
+    skos:prefLabel "Book 058" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1999 ;
+    ex:published "1999-12-28"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_058 a ex:Timespan ; ex:begin "1999-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_058 ex:timespan exd:span_058 .
+exd:book_059 a ex:Book ;
+    skos:prefLabel "Book 059" ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1956 ;
+    ex:published "1956-12-01"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_059 a ex:Timespan ; ex:begin "1956-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_059 ex:timespan exd:span_059 .
+exd:book_060 a ex:Book ;
+    skos:prefLabel "Book 060" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1984 ;
+    ex:published "1984-12-19"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_060 a ex:Timespan ; ex:begin "1984-01-01"^^xsd:date ; ex:end "1986-12-31"^^xsd:date .
+exd:book_060 ex:timespan exd:span_060 .
+exd:book_061 a ex:Book ;
+    skos:prefLabel "Book 061" ;
+    ex:author exd:author_016 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1967 ;
+    ex:published "1967-08-11"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_061 a ex:Timespan ; ex:begin "1967-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_061 ex:timespan exd:span_061 .
+exd:book_062 a ex:Book ;
+    skos:prefLabel "Book 062" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2001 ;
+    ex:published "2001-11-08"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_062 a ex:Timespan ; ex:begin "2001-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_062 ex:timespan exd:span_062 .
+exd:book_063 a ex:Book ;
+    skos:prefLabel "Book 063" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1973 ;
+    ex:published "1973-06-15"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_063 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1975-12-31"^^xsd:date .
+exd:book_063 ex:timespan exd:span_063 .
+exd:book_064 a ex:Book ;
+    skos:prefLabel "Book 064" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1982 ;
+    ex:published "1982-08-24"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_064 a ex:Timespan ; ex:begin "1982-01-01"^^xsd:date ; ex:end "1988-12-31"^^xsd:date .
+exd:book_064 ex:timespan exd:span_064 .
+exd:book_065 a ex:Book ;
+    skos:prefLabel "Book 065" ;
+    ex:author exd:author_029 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 2003 ;
+    ex:published "2003-07-16"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_065 a ex:Timespan ; ex:begin "2003-01-01"^^xsd:date ; ex:end "2012-12-31"^^xsd:date .
+exd:book_065 ex:timespan exd:span_065 .
+exd:book_066 a ex:Book ;
+    skos:prefLabel "Book 066" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2018 ;
+    ex:published "2018-01-01"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_066 a ex:Timespan ; ex:begin "2018-01-01"^^xsd:date ; ex:end "2019-12-31"^^xsd:date .
+exd:book_066 ex:timespan exd:span_066 .
+exd:book_067 a ex:Book ;
+    skos:prefLabel "Book 067" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_romance ;
+    ex:year 2011 ;
+    ex:published "2011-05-06"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_067 a ex:Timespan ; ex:begin "2011-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_067 ex:timespan exd:span_067 .
+exd:book_068 a ex:Book ;
+    skos:prefLabel "Book 068" ;
+    ex:author exd:author_012 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1993 ;
+    ex:published "1993-05-17"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_068 a ex:Timespan ; ex:begin "1993-01-01"^^xsd:date ; ex:end "1999-12-31"^^xsd:date .
+exd:book_068 ex:timespan exd:span_068 .
+exd:book_069 a ex:Book ;
+    skos:prefLabel "Book 069" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1971 ;
+    ex:published "1971-12-27"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_069 a ex:Timespan ; ex:begin "1971-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_069 ex:timespan exd:span_069 .
+exd:book_070 a ex:Book ;
+    skos:prefLabel "Book 070" ;
+    ex:author exd:author_014 ;
+    ex:year 2016 ;
+    ex:published "2016-09-10"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_070 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_070 ex:timespan exd:span_070 .
+exd:book_071 a ex:Book ;
+    skos:prefLabel "Book 071" ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1973 ;
+    ex:published "1973-12-15"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_071 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_071 ex:timespan exd:span_071 .
+exd:book_072 a ex:Book ;
+    skos:prefLabel "Book 072" ;
+    ex:author exd:author_011 ;
+    ex:year 1968 ;
+    ex:published "1968-12-07"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_072 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1972-12-31"^^xsd:date .
+exd:book_072 ex:timespan exd:span_072 .
+exd:book_073 a ex:Book ;
+    skos:prefLabel "Book 073" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2020 ;
+    ex:published "2020-08-09"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_073 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_073 ex:timespan exd:span_073 .
+exd:book_074 a ex:Book ;
+    skos:prefLabel "Book 074" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_science ;
+    ex:year 1999 ;
+    ex:published "1999-07-25"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_074 a ex:Timespan ; ex:begin "1999-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_074 ex:timespan exd:span_074 .
+exd:book_075 a ex:Book ;
+    skos:prefLabel "Book 075" ;
+    ex:author exd:author_012 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1999 ;
+    ex:published "1999-08-12"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_075 a ex:Timespan ; ex:begin "1999-01-01"^^xsd:date ; ex:end "2000-12-31"^^xsd:date .
+exd:book_075 ex:timespan exd:span_075 .
+exd:book_076 a ex:Book ;
+    skos:prefLabel "Book 076" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1959 ;
+    ex:published "1959-08-08"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_076 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1964-12-31"^^xsd:date .
+exd:book_076 ex:timespan exd:span_076 .
+exd:book_077 a ex:Book ;
+    skos:prefLabel "Book 077" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1970 ;
+    ex:published "1970-08-10"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_077 a ex:Timespan ; ex:begin "1970-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_077 ex:timespan exd:span_077 .
+exd:book_078 a ex:Book ;
+    skos:prefLabel "Book 078" ;
+    ex:author exd:author_020 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1975 ;
+    ex:published "1975-11-25"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_078 a ex:Timespan ; ex:begin "1975-01-01"^^xsd:date ; ex:end "1980-12-31"^^xsd:date .
+exd:book_078 ex:timespan exd:span_078 .
+exd:book_079 a ex:Book ;
+    skos:prefLabel "Book 079" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2020 ;
+    ex:published "2020-05-11"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_079 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_079 ex:timespan exd:span_079 .
+exd:book_080 a ex:Book ;
+    skos:prefLabel "Book 080" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1957 ;
+    ex:published "1957-07-15"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_080 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_080 ex:timespan exd:span_080 .
+exd:book_081 a ex:Book ;
+    skos:prefLabel "Book 081" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_science ;
+    ex:year 2016 ;
+    ex:published "2016-02-07"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_081 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2020-12-31"^^xsd:date .
+exd:book_081 ex:timespan exd:span_081 .
+exd:book_082 a ex:Book ;
+    skos:prefLabel "Book 082" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1977 ;
+    ex:published "1977-05-19"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_082 a ex:Timespan ; ex:begin "1977-01-01"^^xsd:date ; ex:end "1986-12-31"^^xsd:date .
+exd:book_082 ex:timespan exd:span_082 .
+exd:book_083 a ex:Book ;
+    skos:prefLabel "Book 083" ;
+    ex:author exd:author_011 ;
+    ex:genre exd:genre_historical ;
+    ex:year 2004 ;
+    ex:published "2004-07-12"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_083 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2007-12-31"^^xsd:date .
+exd:book_083 ex:timespan exd:span_083 .
+exd:book_084 a ex:Book ;
+    skos:prefLabel "Book 084" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1959 ;
+    ex:published "1959-05-22"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_084 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1964-12-31"^^xsd:date .
+exd:book_084 ex:timespan exd:span_084 .
+exd:book_085 a ex:Book ;
+    skos:prefLabel "Book 085" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1976 ;
+    ex:published "1976-09-09"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_085 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1979-12-31"^^xsd:date .
+exd:book_085 ex:timespan exd:span_085 .
+exd:book_086 a ex:Book ;
+    skos:prefLabel "Book 086" ;
+    ex:author exd:author_022 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2021 ;
+    ex:published "2021-01-22"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_086 a ex:Timespan ; ex:begin "2021-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_086 ex:timespan exd:span_086 .
+exd:book_087 a ex:Book ;
+    skos:prefLabel "Book 087" ;
+    ex:author exd:author_024 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1966 ;
+    ex:published "1966-12-13"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_087 a ex:Timespan ; ex:begin "1966-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_087 ex:timespan exd:span_087 .
+exd:book_088 a ex:Book ;
+    skos:prefLabel "Book 088" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1980 ;
+    ex:published "1980-01-27"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_088 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_088 ex:timespan exd:span_088 .
+exd:book_089 a ex:Book ;
+    skos:prefLabel "Book 089" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2023 ;
+    ex:published "2023-11-25"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_089 a ex:Timespan ; ex:begin "2023-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_089 ex:timespan exd:span_089 .
+exd:book_090 a ex:Book ;
+    skos:prefLabel "Book 090" ;
+    ex:author exd:author_021 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2013 ;
+    ex:published "2013-11-27"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_090 a ex:Timespan ; ex:begin "2013-01-01"^^xsd:date ; ex:end "2015-12-31"^^xsd:date .
+exd:book_090 ex:timespan exd:span_090 .
+exd:book_091 a ex:Book ;
+    skos:prefLabel "Book 091" ;
+    ex:author exd:author_028 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1956 ;
+    ex:published "1956-08-20"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_091 a ex:Timespan ; ex:begin "1956-01-01"^^xsd:date ; ex:end "1957-12-31"^^xsd:date .
+exd:book_091 ex:timespan exd:span_091 .
+exd:book_092 a ex:Book ;
+    skos:prefLabel "Book 092" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1955 ;
+    ex:published "1955-04-26"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_092 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1961-12-31"^^xsd:date .
+exd:book_092 ex:timespan exd:span_092 .
+exd:book_093 a ex:Book ;
+    skos:prefLabel "Book 093" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2019 ;
+    ex:published "2019-05-27"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_093 a ex:Timespan ; ex:begin "2019-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_093 ex:timespan exd:span_093 .
+exd:book_094 a ex:Book ;
+    skos:prefLabel "Book 094" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1997 ;
+    ex:published "1997-07-17"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_094 a ex:Timespan ; ex:begin "1997-01-01"^^xsd:date ; ex:end "2003-12-31"^^xsd:date .
+exd:book_094 ex:timespan exd:span_094 .
+exd:book_095 a ex:Book ;
+    skos:prefLabel "Book 095" ;
+    ex:author exd:author_024 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1981 ;
+    ex:published "1981-10-07"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_095 a ex:Timespan ; ex:begin "1981-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_095 ex:timespan exd:span_095 .
+exd:book_096 a ex:Book ;
+    skos:prefLabel "Book 096" ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1995 ;
+    ex:published "1995-08-16"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_096 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "2000-12-31"^^xsd:date .
+exd:book_096 ex:timespan exd:span_096 .
+exd:book_097 a ex:Book ;
+    skos:prefLabel "Book 097" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1996 ;
+    ex:published "1996-08-19"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_097 a ex:Timespan ; ex:begin "1996-01-01"^^xsd:date ; ex:end "2005-12-31"^^xsd:date .
+exd:book_097 ex:timespan exd:span_097 .
+exd:book_098 a ex:Book ;
+    skos:prefLabel "Book 098" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1998 ;
+    ex:published "1998-05-06"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_098 a ex:Timespan ; ex:begin "1998-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_098 ex:timespan exd:span_098 .
+exd:book_099 a ex:Book ;
+    skos:prefLabel "Book 099" ;
+    ex:author exd:author_026 ;
+    ex:year 1957 ;
+    ex:published "1957-06-25"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_099 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_099 ex:timespan exd:span_099 .
+exd:book_100 a ex:Book ;
+    skos:prefLabel "Book 100" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 2021 ;
+    ex:published "2021-01-27"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_100 a ex:Timespan ; ex:begin "2021-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_100 ex:timespan exd:span_100 .
+exd:book_101 a ex:Book ;
+    skos:prefLabel "Book 101" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1965 ;
+    ex:published "1965-01-20"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_101 a ex:Timespan ; ex:begin "1965-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_101 ex:timespan exd:span_101 .
+exd:book_102 a ex:Book ;
+    skos:prefLabel "Book 102" ;
+    ex:author exd:author_020 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1991 ;
+    ex:published "1991-06-10"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_102 a ex:Timespan ; ex:begin "1991-01-01"^^xsd:date ; ex:end "1997-12-31"^^xsd:date .
+exd:book_102 ex:timespan exd:span_102 .
+exd:book_103 a ex:Book ;
+    skos:prefLabel "Book 103" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1999 ;
+    ex:published "1999-06-11"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_103 a ex:Timespan ; ex:begin "1999-01-01"^^xsd:date ; ex:end "2009-12-31"^^xsd:date .
+exd:book_103 ex:timespan exd:span_103 .
+exd:book_104 a ex:Book ;
+    skos:prefLabel "Book 104" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2000 ;
+    ex:published "2000-05-06"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_104 a ex:Timespan ; ex:begin "2000-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_104 ex:timespan exd:span_104 .
+exd:book_105 a ex:Book ;
+    skos:prefLabel "Book 105" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_science ;
+    ex:year 1994 ;
+    ex:published "1994-07-11"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_105 a ex:Timespan ; ex:begin "1994-01-01"^^xsd:date ; ex:end "1997-12-31"^^xsd:date .
+exd:book_105 ex:timespan exd:span_105 .
+exd:book_106 a ex:Book ;
+    skos:prefLabel "Book 106" ;
+    ex:author exd:author_012 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2004 ;
+    ex:published "2004-03-07"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_106 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_106 ex:timespan exd:span_106 .
+exd:book_107 a ex:Book ;
+    skos:prefLabel "Book 107" ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 2014 ;
+    ex:published "2014-10-08"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_107 a ex:Timespan ; ex:begin "2014-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_107 ex:timespan exd:span_107 .
+exd:book_108 a ex:Book ;
+    skos:prefLabel "Book 108" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2016 ;
+    ex:published "2016-06-08"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_108 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2023-12-31"^^xsd:date .
+exd:book_108 ex:timespan exd:span_108 .
+exd:book_109 a ex:Book ;
+    skos:prefLabel "Book 109" ;
+    ex:author exd:author_024 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1996 ;
+    ex:published "1996-07-26"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_109 a ex:Timespan ; ex:begin "1996-01-01"^^xsd:date ; ex:end "2006-12-31"^^xsd:date .
+exd:book_109 ex:timespan exd:span_109 .
+exd:book_110 a ex:Book ;
+    skos:prefLabel "Book 110" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 2012 ;
+    ex:published "2012-03-04"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_110 a ex:Timespan ; ex:begin "2012-01-01"^^xsd:date ; ex:end "2016-12-31"^^xsd:date .
+exd:book_110 ex:timespan exd:span_110 .
+exd:book_111 a ex:Book ;
+    skos:prefLabel "Book 111" ;
+    ex:author exd:author_023 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1990 ;
+    ex:published "1990-01-09"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_111 a ex:Timespan ; ex:begin "1990-01-01"^^xsd:date ; ex:end "2000-12-31"^^xsd:date .
+exd:book_111 ex:timespan exd:span_111 .
+exd:book_112 a ex:Book ;
+    skos:prefLabel "Book 112" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2015 ;
+    ex:published "2015-04-09"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_112 a ex:Timespan ; ex:begin "2015-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_112 ex:timespan exd:span_112 .
+exd:book_113 a ex:Book ;
+    skos:prefLabel "Book 113" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2017 ;
+    ex:published "2017-12-18"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_113 a ex:Timespan ; ex:begin "2017-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_113 ex:timespan exd:span_113 .
+exd:book_114 a ex:Book ;
+    skos:prefLabel "Book 114" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1976 ;
+    ex:published "1976-06-14"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_114 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_114 ex:timespan exd:span_114 .
+exd:book_115 a ex:Book ;
+    skos:prefLabel "Book 115" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1960 ;
+    ex:published "1960-04-05"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_115 a ex:Timespan ; ex:begin "1960-01-01"^^xsd:date ; ex:end "1961-12-31"^^xsd:date .
+exd:book_115 ex:timespan exd:span_115 .
+exd:book_116 a ex:Book ;
+    skos:prefLabel "Book 116" ;
+    ex:author exd:author_018 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1987 ;
+    ex:published "1987-01-23"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_116 a ex:Timespan ; ex:begin "1987-01-01"^^xsd:date ; ex:end "1990-12-31"^^xsd:date .
+exd:book_116 ex:timespan exd:span_116 .
+exd:book_117 a ex:Book ;
+    skos:prefLabel "Book 117" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_biography ;
+    ex:year 2023 ;
+    ex:published "2023-03-01"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_117 a ex:Timespan ; ex:begin "2023-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_117 ex:timespan exd:span_117 .
+exd:book_118 a ex:Book ;
+    skos:prefLabel "Book 118" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2010 ;
+    ex:published "2010-06-04"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_118 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2017-12-31"^^xsd:date .
+exd:book_118 ex:timespan exd:span_118 .
+exd:book_119 a ex:Book ;
+    skos:prefLabel "Book 119" ;
+    ex:author exd:author_017 ;
+    ex:year 1987 ;
+    ex:published "1987-11-26"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_119 a ex:Timespan ; ex:begin "1987-01-01"^^xsd:date ; ex:end "1996-12-31"^^xsd:date .
+exd:book_119 ex:timespan exd:span_119 .
+exd:book_120 a ex:Book ;
+    skos:prefLabel "Book 120" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1996 ;
+    ex:published "1996-04-28"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_120 a ex:Timespan ; ex:begin "1996-01-01"^^xsd:date ; ex:end "2004-12-31"^^xsd:date .
+exd:book_120 ex:timespan exd:span_120 .
+exd:book_121 a ex:Book ;
+    skos:prefLabel "Book 121" ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1955 ;
+    ex:published "1955-04-15"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_121 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_121 ex:timespan exd:span_121 .
+exd:book_122 a ex:Book ;
+    skos:prefLabel "Book 122" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_history ;
+    ex:year 2010 ;
+    ex:published "2010-11-17"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_122 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2014-12-31"^^xsd:date .
+exd:book_122 ex:timespan exd:span_122 .
+exd:book_123 a ex:Book ;
+    skos:prefLabel "Book 123" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2005 ;
+    ex:published "2005-03-19"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_123 a ex:Timespan ; ex:begin "2005-01-01"^^xsd:date ; ex:end "2013-12-31"^^xsd:date .
+exd:book_123 ex:timespan exd:span_123 .
+exd:book_124 a ex:Book ;
+    skos:prefLabel "Book 124" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2020 ;
+    ex:published "2020-12-10"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_124 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_124 ex:timespan exd:span_124 .
+exd:book_125 a ex:Book ;
+    skos:prefLabel "Book 125" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1993 ;
+    ex:published "1993-11-20"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_125 a ex:Timespan ; ex:begin "1993-01-01"^^xsd:date ; ex:end "2002-12-31"^^xsd:date .
+exd:book_125 ex:timespan exd:span_125 .
+exd:book_126 a ex:Book ;
+    skos:prefLabel "Book 126" ;
+    ex:author exd:author_016 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1980 ;
+    ex:published "1980-03-27"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_126 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1986-12-31"^^xsd:date .
+exd:book_126 ex:timespan exd:span_126 .
+exd:book_127 a ex:Book ;
+    skos:prefLabel "Book 127" ;
+    ex:author exd:author_004 ;
+    ex:year 2021 ;
+    ex:published "2021-09-06"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_127 a ex:Timespan ; ex:begin "2021-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_127 ex:timespan exd:span_127 .
+exd:book_128 a ex:Book ;
+    skos:prefLabel "Book 128" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1953 ;
+    ex:published "1953-08-11"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_128 a ex:Timespan ; ex:begin "1953-01-01"^^xsd:date ; ex:end "1960-12-31"^^xsd:date .
+exd:book_128 ex:timespan exd:span_128 .
+exd:book_129 a ex:Book ;
+    skos:prefLabel "Book 129" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1964 ;
+    ex:published "1964-03-27"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_129 a ex:Timespan ; ex:begin "1964-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_129 ex:timespan exd:span_129 .
+exd:book_130 a ex:Book ;
+    skos:prefLabel "Book 130" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1969 ;
+    ex:published "1969-09-14"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_130 a ex:Timespan ; ex:begin "1969-01-01"^^xsd:date ; ex:end "1979-12-31"^^xsd:date .
+exd:book_130 ex:timespan exd:span_130 .
+exd:book_131 a ex:Book ;
+    skos:prefLabel "Book 131" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1998 ;
+    ex:published "1998-02-05"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_131 a ex:Timespan ; ex:begin "1998-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_131 ex:timespan exd:span_131 .
+exd:book_132 a ex:Book ;
+    skos:prefLabel "Book 132" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1980 ;
+    ex:published "1980-05-15"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_132 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1981-12-31"^^xsd:date .
+exd:book_132 ex:timespan exd:span_132 .
+exd:book_133 a ex:Book ;
+    skos:prefLabel "Book 133" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1971 ;
+    ex:published "1971-03-13"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_133 a ex:Timespan ; ex:begin "1971-01-01"^^xsd:date ; ex:end "1980-12-31"^^xsd:date .
+exd:book_133 ex:timespan exd:span_133 .
+exd:book_134 a ex:Book ;
+    skos:prefLabel "Book 134" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2018 ;
+    ex:published "2018-03-20"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_134 a ex:Timespan ; ex:begin "2018-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_134 ex:timespan exd:span_134 .
+exd:book_135 a ex:Book ;
+    skos:prefLabel "Book 135" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1969 ;
+    ex:published "1969-06-07"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_135 a ex:Timespan ; ex:begin "1969-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_135 ex:timespan exd:span_135 .
+exd:book_136 a ex:Book ;
+    skos:prefLabel "Book 136" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1977 ;
+    ex:published "1977-04-07"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_136 a ex:Timespan ; ex:begin "1977-01-01"^^xsd:date ; ex:end "1978-12-31"^^xsd:date .
+exd:book_136 ex:timespan exd:span_136 .
+exd:book_137 a ex:Book ;
+    skos:prefLabel "Book 137" ;
+    ex:author exd:author_021 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1956 ;
+    ex:published "1956-07-04"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_137 a ex:Timespan ; ex:begin "1956-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_137 ex:timespan exd:span_137 .
+exd:book_138 a ex:Book ;
+    skos:prefLabel "Book 138" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1992 ;
+    ex:published "1992-06-24"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_138 a ex:Timespan ; ex:begin "1992-01-01"^^xsd:date ; ex:end "1996-12-31"^^xsd:date .
+exd:book_138 ex:timespan exd:span_138 .
+exd:book_139 a ex:Book ;
+    skos:prefLabel "Book 139" ;
+    ex:author exd:author_015 ;
+    ex:year 2020 ;
+    ex:published "2020-10-23"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_139 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_139 ex:timespan exd:span_139 .
+exd:book_140 a ex:Book ;
+    skos:prefLabel "Book 140" ;
+    ex:author exd:author_001 ;
+    ex:year 2003 ;
+    ex:published "2003-06-16"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_140 a ex:Timespan ; ex:begin "2003-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_140 ex:timespan exd:span_140 .
+exd:book_141 a ex:Book ;
+    skos:prefLabel "Book 141" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_history ;
+    ex:year 2015 ;
+    ex:published "2015-09-01"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_141 a ex:Timespan ; ex:begin "2015-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_141 ex:timespan exd:span_141 .
+exd:book_142 a ex:Book ;
+    skos:prefLabel "Book 142" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1971 ;
+    ex:published "1971-11-24"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_142 a ex:Timespan ; ex:begin "1971-01-01"^^xsd:date ; ex:end "1972-12-31"^^xsd:date .
+exd:book_142 ex:timespan exd:span_142 .
+exd:book_143 a ex:Book ;
+    skos:prefLabel "Book 143" ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1974 ;
+    ex:published "1974-06-23"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_143 a ex:Timespan ; ex:begin "1974-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_143 ex:timespan exd:span_143 .
+exd:book_144 a ex:Book ;
+    skos:prefLabel "Book 144" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1966 ;
+    ex:published "1966-10-16"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_144 a ex:Timespan ; ex:begin "1966-01-01"^^xsd:date ; ex:end "1976-12-31"^^xsd:date .
+exd:book_144 ex:timespan exd:span_144 .
+exd:book_145 a ex:Book ;
+    skos:prefLabel "Book 145" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1954 ;
+    ex:published "1954-01-22"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_145 a ex:Timespan ; ex:begin "1954-01-01"^^xsd:date ; ex:end "1955-12-31"^^xsd:date .
+exd:book_145 ex:timespan exd:span_145 .
+exd:book_146 a ex:Book ;
+    skos:prefLabel "Book 146" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1957 ;
+    ex:published "1957-09-27"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_146 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_146 ex:timespan exd:span_146 .
+exd:book_147 a ex:Book ;
+    skos:prefLabel "Book 147" ;
+    ex:author exd:author_001 ;
+    ex:year 1993 ;
+    ex:published "1993-02-05"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_147 a ex:Timespan ; ex:begin "1993-01-01"^^xsd:date ; ex:end "1994-12-31"^^xsd:date .
+exd:book_147 ex:timespan exd:span_147 .
+exd:book_148 a ex:Book ;
+    skos:prefLabel "Book 148" ;
+    ex:author exd:author_016 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1965 ;
+    ex:published "1965-05-22"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_148 a ex:Timespan ; ex:begin "1965-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_148 ex:timespan exd:span_148 .
+exd:book_149 a ex:Book ;
+    skos:prefLabel "Book 149" ;
+    ex:author exd:author_027 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1957 ;
+    ex:published "1957-12-17"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_149 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_149 ex:timespan exd:span_149 .
+exd:book_150 a ex:Book ;
+    skos:prefLabel "Book 150" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2000 ;
+    ex:published "2000-03-26"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_150 a ex:Timespan ; ex:begin "2000-01-01"^^xsd:date ; ex:end "2007-12-31"^^xsd:date .
+exd:book_150 ex:timespan exd:span_150 .
+exd:book_151 a ex:Book ;
+    skos:prefLabel "Book 151" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1963 ;
+    ex:published "1963-08-26"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_151 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1973-12-31"^^xsd:date .
+exd:book_151 ex:timespan exd:span_151 .
+exd:book_152 a ex:Book ;
+    skos:prefLabel "Book 152" ;
+    ex:author exd:author_025 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1979 ;
+    ex:published "1979-05-15"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_152 a ex:Timespan ; ex:begin "1979-01-01"^^xsd:date ; ex:end "1987-12-31"^^xsd:date .
+exd:book_152 ex:timespan exd:span_152 .
+exd:book_153 a ex:Book ;
+    skos:prefLabel "Book 153" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2010 ;
+    ex:published "2010-07-01"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_153 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_153 ex:timespan exd:span_153 .
+exd:book_154 a ex:Book ;
+    skos:prefLabel "Book 154" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 2016 ;
+    ex:published "2016-03-23"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_154 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2022-12-31"^^xsd:date .
+exd:book_154 ex:timespan exd:span_154 .
+exd:book_155 a ex:Book ;
+    skos:prefLabel "Book 155" ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1964 ;
+    ex:published "1964-06-05"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_155 a ex:Timespan ; ex:begin "1964-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_155 ex:timespan exd:span_155 .
+exd:book_156 a ex:Book ;
+    skos:prefLabel "Book 156" ;
+    ex:author exd:author_028 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2004 ;
+    ex:published "2004-07-03"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_156 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_156 ex:timespan exd:span_156 .
+exd:book_157 a ex:Book ;
+    skos:prefLabel "Book 157" ;
+    ex:author exd:author_030 ;
+    ex:year 1990 ;
+    ex:published "1990-04-14"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_157 a ex:Timespan ; ex:begin "1990-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_157 ex:timespan exd:span_157 .
+exd:book_158 a ex:Book ;
+    skos:prefLabel "Book 158" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_history ;
+    ex:year 1960 ;
+    ex:published "1960-06-03"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_158 a ex:Timespan ; ex:begin "1960-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_158 ex:timespan exd:span_158 .
+exd:book_159 a ex:Book ;
+    skos:prefLabel "Book 159" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_history ;
+    ex:year 1980 ;
+    ex:published "1980-09-16"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_159 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1981-12-31"^^xsd:date .
+exd:book_159 ex:timespan exd:span_159 .
+exd:book_160 a ex:Book ;
+    skos:prefLabel "Book 160" ;
+    ex:author exd:author_001 ;
+    ex:year 2008 ;
+    ex:published "2008-10-15"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_160 a ex:Timespan ; ex:begin "2008-01-01"^^xsd:date ; ex:end "2012-12-31"^^xsd:date .
+exd:book_160 ex:timespan exd:span_160 .
+exd:book_161 a ex:Book ;
+    skos:prefLabel "Book 161" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_history ;
+    ex:year 2020 ;
+    ex:published "2020-01-10"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_161 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_161 ex:timespan exd:span_161 .
+exd:book_162 a ex:Book ;
+    skos:prefLabel "Book 162" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_history ;
+    ex:year 2007 ;
+    ex:published "2007-03-09"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_162 a ex:Timespan ; ex:begin "2007-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_162 ex:timespan exd:span_162 .
+exd:book_163 a ex:Book ;
+    skos:prefLabel "Book 163" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1959 ;
+    ex:published "1959-03-06"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_163 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1969-12-31"^^xsd:date .
+exd:book_163 ex:timespan exd:span_163 .
+exd:book_164 a ex:Book ;
+    skos:prefLabel "Book 164" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 2016 ;
+    ex:published "2016-07-20"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_164 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_164 ex:timespan exd:span_164 .
+exd:book_165 a ex:Book ;
+    skos:prefLabel "Book 165" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1955 ;
+    ex:published "1955-02-03"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_165 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_165 ex:timespan exd:span_165 .
+exd:book_166 a ex:Book ;
+    skos:prefLabel "Book 166" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1958 ;
+    ex:published "1958-11-10"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_166 a ex:Timespan ; ex:begin "1958-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_166 ex:timespan exd:span_166 .
+exd:book_167 a ex:Book ;
+    skos:prefLabel "Book 167" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1995 ;
+    ex:published "1995-09-20"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_167 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "1999-12-31"^^xsd:date .
+exd:book_167 ex:timespan exd:span_167 .
+exd:book_168 a ex:Book ;
+    skos:prefLabel "Book 168" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_science ;
+    ex:year 1995 ;
+    ex:published "1995-10-17"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_168 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "2005-12-31"^^xsd:date .
+exd:book_168 ex:timespan exd:span_168 .
+exd:book_169 a ex:Book ;
+    skos:prefLabel "Book 169" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2024 ;
+    ex:published "2024-11-15"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_169 a ex:Timespan ; ex:begin "2024-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_169 ex:timespan exd:span_169 .
+exd:book_170 a ex:Book ;
+    skos:prefLabel "Book 170" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_history ;
+    ex:year 1981 ;
+    ex:published "1981-02-19"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_170 a ex:Timespan ; ex:begin "1981-01-01"^^xsd:date ; ex:end "1985-12-31"^^xsd:date .
+exd:book_170 ex:timespan exd:span_170 .
+exd:book_171 a ex:Book ;
+    skos:prefLabel "Book 171" ;
+    ex:author exd:author_026 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2016 ;
+    ex:published "2016-05-09"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_171 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_171 ex:timespan exd:span_171 .
+exd:book_172 a ex:Book ;
+    skos:prefLabel "Book 172" ;
+    ex:author exd:author_026 ;
+    ex:genre exd:genre_biography ;
+    ex:year 2023 ;
+    ex:published "2023-09-07"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_172 a ex:Timespan ; ex:begin "2023-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_172 ex:timespan exd:span_172 .
+exd:book_173 a ex:Book ;
+    skos:prefLabel "Book 173" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2012 ;
+    ex:published "2012-12-01"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_173 a ex:Timespan ; ex:begin "2012-01-01"^^xsd:date ; ex:end "2019-12-31"^^xsd:date .
+exd:book_173 ex:timespan exd:span_173 .
+exd:book_174 a ex:Book ;
+    skos:prefLabel "Book 174" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1977 ;
+    ex:published "1977-08-05"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_174 a ex:Timespan ; ex:begin "1977-01-01"^^xsd:date ; ex:end "1978-12-31"^^xsd:date .
+exd:book_174 ex:timespan exd:span_174 .
+exd:book_175 a ex:Book ;
+    skos:prefLabel "Book 175" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1958 ;
+    ex:published "1958-08-01"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_175 a ex:Timespan ; ex:begin "1958-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_175 ex:timespan exd:span_175 .
+exd:book_176 a ex:Book ;
+    skos:prefLabel "Book 176" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1969 ;
+    ex:published "1969-07-16"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_176 a ex:Timespan ; ex:begin "1969-01-01"^^xsd:date ; ex:end "1976-12-31"^^xsd:date .
+exd:book_176 ex:timespan exd:span_176 .
+exd:book_177 a ex:Book ;
+    skos:prefLabel "Book 177" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1955 ;
+    ex:published "1955-08-27"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_177 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1956-12-31"^^xsd:date .
+exd:book_177 ex:timespan exd:span_177 .
+exd:book_178 a ex:Book ;
+    skos:prefLabel "Book 178" ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1954 ;
+    ex:published "1954-07-19"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_178 a ex:Timespan ; ex:begin "1954-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_178 ex:timespan exd:span_178 .
+exd:book_179 a ex:Book ;
+    skos:prefLabel "Book 179" ;
+    ex:author exd:author_021 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2020 ;
+    ex:published "2020-12-20"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_179 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_179 ex:timespan exd:span_179 .
+exd:book_180 a ex:Book ;
+    skos:prefLabel "Book 180" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1968 ;
+    ex:published "1968-09-21"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_180 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_180 ex:timespan exd:span_180 .
+exd:book_181 a ex:Book ;
+    skos:prefLabel "Book 181" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1968 ;
+    ex:published "1968-11-17"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_181 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_181 ex:timespan exd:span_181 .
+exd:book_182 a ex:Book ;
+    skos:prefLabel "Book 182" ;
+    ex:author exd:author_025 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1974 ;
+    ex:published "1974-08-02"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_182 a ex:Timespan ; ex:begin "1974-01-01"^^xsd:date ; ex:end "1980-12-31"^^xsd:date .
+exd:book_182 ex:timespan exd:span_182 .
+exd:book_183 a ex:Book ;
+    skos:prefLabel "Book 183" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1961 ;
+    ex:published "1961-03-21"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_183 a ex:Timespan ; ex:begin "1961-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_183 ex:timespan exd:span_183 .
+exd:book_184 a ex:Book ;
+    skos:prefLabel "Book 184" ;
+    ex:author exd:author_011 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1960 ;
+    ex:published "1960-08-23"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_184 a ex:Timespan ; ex:begin "1960-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_184 ex:timespan exd:span_184 .
+exd:book_185 a ex:Book ;
+    skos:prefLabel "Book 185" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1973 ;
+    ex:published "1973-01-14"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_185 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1981-12-31"^^xsd:date .
+exd:book_185 ex:timespan exd:span_185 .
+exd:book_186 a ex:Book ;
+    skos:prefLabel "Book 186" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1990 ;
+    ex:published "1990-12-18"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_186 a ex:Timespan ; ex:begin "1990-01-01"^^xsd:date ; ex:end "1999-12-31"^^xsd:date .
+exd:book_186 ex:timespan exd:span_186 .
+exd:book_187 a ex:Book ;
+    skos:prefLabel "Book 187" ;
+    ex:genre exd:genre_mystery ;
+    ex:year 2020 ;
+    ex:published "2020-06-16"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_187 a ex:Timespan ; ex:begin "2020-01-01"^^xsd:date ; ex:end "2023-12-31"^^xsd:date .
+exd:book_187 ex:timespan exd:span_187 .
+exd:book_188 a ex:Book ;
+    skos:prefLabel "Book 188" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1969 ;
+    ex:published "1969-10-16"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_188 a ex:Timespan ; ex:begin "1969-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_188 ex:timespan exd:span_188 .
+exd:book_189 a ex:Book ;
+    skos:prefLabel "Book 189" ;
+    ex:author exd:author_014 ;
+    ex:genre exd:genre_science ;
+    ex:year 1981 ;
+    ex:published "1981-03-11"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_189 a ex:Timespan ; ex:begin "1981-01-01"^^xsd:date ; ex:end "1989-12-31"^^xsd:date .
+exd:book_189 ex:timespan exd:span_189 .
+exd:book_190 a ex:Book ;
+    skos:prefLabel "Book 190" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_scifi ;
+    ex:year 1953 ;
+    ex:published "1953-07-26"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_190 a ex:Timespan ; ex:begin "1953-01-01"^^xsd:date ; ex:end "1960-12-31"^^xsd:date .
+exd:book_190 ex:timespan exd:span_190 .
+exd:book_191 a ex:Book ;
+    skos:prefLabel "Book 191" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_romance ;
+    ex:year 1979 ;
+    ex:published "1979-04-25"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_191 a ex:Timespan ; ex:begin "1979-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_191 ex:timespan exd:span_191 .
+exd:book_192 a ex:Book ;
+    skos:prefLabel "Book 192" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1980 ;
+    ex:published "1980-06-04"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_192 a ex:Timespan ; ex:begin "1980-01-01"^^xsd:date ; ex:end "1984-12-31"^^xsd:date .
+exd:book_192 ex:timespan exd:span_192 .
+exd:book_193 a ex:Book ;
+    skos:prefLabel "Book 193" ;
+    ex:year 1969 ;
+    ex:published "1969-10-02"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_193 a ex:Timespan ; ex:begin "1969-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_193 ex:timespan exd:span_193 .
+exd:book_194 a ex:Book ;
+    skos:prefLabel "Book 194" ;
+    ex:author exd:author_001 ;
+    ex:year 1963 ;
+    ex:published "1963-01-05"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_194 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1973-12-31"^^xsd:date .
+exd:book_194 ex:timespan exd:span_194 .
+exd:book_195 a ex:Book ;
+    skos:prefLabel "Book 195" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2024 ;
+    ex:published "2024-09-25"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_195 a ex:Timespan ; ex:begin "2024-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_195 ex:timespan exd:span_195 .
+exd:book_196 a ex:Book ;
+    skos:prefLabel "Book 196" ;
+    ex:author exd:author_028 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2008 ;
+    ex:published "2008-01-16"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_196 a ex:Timespan ; ex:begin "2008-01-01"^^xsd:date ; ex:end "2012-12-31"^^xsd:date .
+exd:book_196 ex:timespan exd:span_196 .
+exd:book_197 a ex:Book ;
+    skos:prefLabel "Book 197" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2005 ;
+    ex:published "2005-10-19"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_197 a ex:Timespan ; ex:begin "2005-01-01"^^xsd:date ; ex:end "2011-12-31"^^xsd:date .
+exd:book_197 ex:timespan exd:span_197 .
+exd:book_198 a ex:Book ;
+    skos:prefLabel "Book 198" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1965 ;
+    ex:published "1965-02-09"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_198 a ex:Timespan ; ex:begin "1965-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_198 ex:timespan exd:span_198 .
+exd:book_199 a ex:Book ;
+    skos:prefLabel "Book 199" ;
+    ex:author exd:author_025 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 2002 ;
+    ex:published "2002-06-24"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_199 a ex:Timespan ; ex:begin "2002-01-01"^^xsd:date ; ex:end "2004-12-31"^^xsd:date .
+exd:book_199 ex:timespan exd:span_199 .
+exd:book_200 a ex:Book ;
+    skos:prefLabel "Book 200" ;
+    ex:year 2013 ;
+    ex:published "2013-03-14"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_200 a ex:Timespan ; ex:begin "2013-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_200 ex:timespan exd:span_200 .
+exd:book_201 a ex:Book ;
+    skos:prefLabel "Book 201" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1979 ;
+    ex:published "1979-06-04"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_201 a ex:Timespan ; ex:begin "1979-01-01"^^xsd:date ; ex:end "1981-12-31"^^xsd:date .
+exd:book_201 ex:timespan exd:span_201 .
+exd:book_202 a ex:Book ;
+    skos:prefLabel "Book 202" ;
+    ex:author exd:author_001 ;
+    ex:year 1974 ;
+    ex:published "1974-03-17"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_202 a ex:Timespan ; ex:begin "1974-01-01"^^xsd:date ; ex:end "1981-12-31"^^xsd:date .
+exd:book_202 ex:timespan exd:span_202 .
+exd:book_203 a ex:Book ;
+    skos:prefLabel "Book 203" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1999 ;
+    ex:published "1999-12-10"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_203 a ex:Timespan ; ex:begin "1999-01-01"^^xsd:date ; ex:end "2004-12-31"^^xsd:date .
+exd:book_203 ex:timespan exd:span_203 .
+exd:book_204 a ex:Book ;
+    skos:prefLabel "Book 204" ;
+    ex:author exd:author_021 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1959 ;
+    ex:published "1959-04-09"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_204 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_204 ex:timespan exd:span_204 .
+exd:book_205 a ex:Book ;
+    skos:prefLabel "Book 205" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2018 ;
+    ex:published "2018-05-06"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_205 a ex:Timespan ; ex:begin "2018-01-01"^^xsd:date ; ex:end "2021-12-31"^^xsd:date .
+exd:book_205 ex:timespan exd:span_205 .
+exd:book_206 a ex:Book ;
+    skos:prefLabel "Book 206" ;
+    ex:author exd:author_003 ;
+    ex:year 1963 ;
+    ex:published "1963-06-24"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_206 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_206 ex:timespan exd:span_206 .
+exd:book_207 a ex:Book ;
+    skos:prefLabel "Book 207" ;
+    ex:author exd:author_025 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1995 ;
+    ex:published "1995-09-28"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_207 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "2005-12-31"^^xsd:date .
+exd:book_207 ex:timespan exd:span_207 .
+exd:book_208 a ex:Book ;
+    skos:prefLabel "Book 208" ;
+    ex:author exd:author_029 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1967 ;
+    ex:published "1967-01-28"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_208 a ex:Timespan ; ex:begin "1967-01-01"^^xsd:date ; ex:end "1969-12-31"^^xsd:date .
+exd:book_208 ex:timespan exd:span_208 .
+exd:book_209 a ex:Book ;
+    skos:prefLabel "Book 209" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1995 ;
+    ex:published "1995-03-24"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_209 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "2000-12-31"^^xsd:date .
+exd:book_209 ex:timespan exd:span_209 .
+exd:book_210 a ex:Book ;
+    skos:prefLabel "Book 210" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1984 ;
+    ex:published "1984-02-17"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_210 a ex:Timespan ; ex:begin "1984-01-01"^^xsd:date ; ex:end "1985-12-31"^^xsd:date .
+exd:book_210 ex:timespan exd:span_210 .
+exd:book_211 a ex:Book ;
+    skos:prefLabel "Book 211" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_science ;
+    ex:year 1960 ;
+    ex:published "1960-03-04"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_211 a ex:Timespan ; ex:begin "1960-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_211 ex:timespan exd:span_211 .
+exd:book_212 a ex:Book ;
+    skos:prefLabel "Book 212" ;
+    ex:author exd:author_013 ;
+    ex:year 2021 ;
+    ex:published "2021-07-07"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_212 a ex:Timespan ; ex:begin "2021-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_212 ex:timespan exd:span_212 .
+exd:book_213 a ex:Book ;
+    skos:prefLabel "Book 213" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_romance ;
+    ex:year 2006 ;
+    ex:published "2006-12-02"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_213 a ex:Timespan ; ex:begin "2006-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_213 ex:timespan exd:span_213 .
+exd:book_214 a ex:Book ;
+    skos:prefLabel "Book 214" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1950 ;
+    ex:published "1950-09-13"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_214 a ex:Timespan ; ex:begin "1950-01-01"^^xsd:date ; ex:end "1960-12-31"^^xsd:date .
+exd:book_214 ex:timespan exd:span_214 .
+exd:book_215 a ex:Book ;
+    skos:prefLabel "Book 215" ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1964 ;
+    ex:published "1964-11-23"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_215 a ex:Timespan ; ex:begin "1964-01-01"^^xsd:date ; ex:end "1971-12-31"^^xsd:date .
+exd:book_215 ex:timespan exd:span_215 .
+exd:book_216 a ex:Book ;
+    skos:prefLabel "Book 216" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_historical ;
+    ex:year 2024 ;
+    ex:published "2024-12-14"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_216 a ex:Timespan ; ex:begin "2024-01-01"^^xsd:date ; ex:end "2024-12-31"^^xsd:date .
+exd:book_216 ex:timespan exd:span_216 .
+exd:book_217 a ex:Book ;
+    skos:prefLabel "Book 217" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 2015 ;
+    ex:published "2015-07-26"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_217 a ex:Timespan ; ex:begin "2015-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_217 ex:timespan exd:span_217 .
+exd:book_218 a ex:Book ;
+    skos:prefLabel "Book 218" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2010 ;
+    ex:published "2010-06-01"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_218 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2015-12-31"^^xsd:date .
+exd:book_218 ex:timespan exd:span_218 .
+exd:book_219 a ex:Book ;
+    skos:prefLabel "Book 219" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 2002 ;
+    ex:published "2002-12-10"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_219 a ex:Timespan ; ex:begin "2002-01-01"^^xsd:date ; ex:end "2003-12-31"^^xsd:date .
+exd:book_219 ex:timespan exd:span_219 .
+exd:book_220 a ex:Book ;
+    skos:prefLabel "Book 220" ;
+    ex:author exd:author_001 ;
+    ex:year 1972 ;
+    ex:published "1972-02-22"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_220 a ex:Timespan ; ex:begin "1972-01-01"^^xsd:date ; ex:end "1976-12-31"^^xsd:date .
+exd:book_220 ex:timespan exd:span_220 .
+exd:book_221 a ex:Book ;
+    skos:prefLabel "Book 221" ;
+    ex:author exd:author_026 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 1988 ;
+    ex:published "1988-08-18"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_221 a ex:Timespan ; ex:begin "1988-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_221 ex:timespan exd:span_221 .
+exd:book_222 a ex:Book ;
+    skos:prefLabel "Book 222" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_history ;
+    ex:year 1950 ;
+    ex:published "1950-03-22"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_222 a ex:Timespan ; ex:begin "1950-01-01"^^xsd:date ; ex:end "1960-12-31"^^xsd:date .
+exd:book_222 ex:timespan exd:span_222 .
+exd:book_223 a ex:Book ;
+    skos:prefLabel "Book 223" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_history ;
+    ex:year 1978 ;
+    ex:published "1978-12-02"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_223 a ex:Timespan ; ex:begin "1978-01-01"^^xsd:date ; ex:end "1980-12-31"^^xsd:date .
+exd:book_223 ex:timespan exd:span_223 .
+exd:book_224 a ex:Book ;
+    skos:prefLabel "Book 224" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 1988 ;
+    ex:published "1988-05-19"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_224 a ex:Timespan ; ex:begin "1988-01-01"^^xsd:date ; ex:end "1997-12-31"^^xsd:date .
+exd:book_224 ex:timespan exd:span_224 .
+exd:book_225 a ex:Book ;
+    skos:prefLabel "Book 225" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1955 ;
+    ex:published "1955-06-21"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_225 a ex:Timespan ; ex:begin "1955-01-01"^^xsd:date ; ex:end "1965-12-31"^^xsd:date .
+exd:book_225 ex:timespan exd:span_225 .
+exd:book_226 a ex:Book ;
+    skos:prefLabel "Book 226" ;
+    ex:author exd:author_010 ;
+    ex:year 2004 ;
+    ex:published "2004-11-02"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_226 a ex:Timespan ; ex:begin "2004-01-01"^^xsd:date ; ex:end "2011-12-31"^^xsd:date .
+exd:book_226 ex:timespan exd:span_226 .
+exd:book_227 a ex:Book ;
+    skos:prefLabel "Book 227" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1983 ;
+    ex:published "1983-03-13"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_227 a ex:Timespan ; ex:begin "1983-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_227 ex:timespan exd:span_227 .
+exd:book_228 a ex:Book ;
+    skos:prefLabel "Book 228" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 2017 ;
+    ex:published "2017-06-09"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_228 a ex:Timespan ; ex:begin "2017-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_228 ex:timespan exd:span_228 .
+exd:book_229 a ex:Book ;
+    skos:prefLabel "Book 229" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1995 ;
+    ex:published "1995-05-14"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_229 a ex:Timespan ; ex:begin "1995-01-01"^^xsd:date ; ex:end "1997-12-31"^^xsd:date .
+exd:book_229 ex:timespan exd:span_229 .
+exd:book_230 a ex:Book ;
+    skos:prefLabel "Book 230" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1958 ;
+    ex:published "1958-03-05"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_230 a ex:Timespan ; ex:begin "1958-01-01"^^xsd:date ; ex:end "1959-12-31"^^xsd:date .
+exd:book_230 ex:timespan exd:span_230 .
+exd:book_231 a ex:Book ;
+    skos:prefLabel "Book 231" ;
+    ex:author exd:author_005 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 1951 ;
+    ex:published "1951-07-12"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_231 a ex:Timespan ; ex:begin "1951-01-01"^^xsd:date ; ex:end "1954-12-31"^^xsd:date .
+exd:book_231 ex:timespan exd:span_231 .
+exd:book_232 a ex:Book ;
+    skos:prefLabel "Book 232" ;
+    ex:author exd:author_024 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1986 ;
+    ex:published "1986-02-28"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_232 a ex:Timespan ; ex:begin "1986-01-01"^^xsd:date ; ex:end "1989-12-31"^^xsd:date .
+exd:book_232 ex:timespan exd:span_232 .
+exd:book_233 a ex:Book ;
+    skos:prefLabel "Book 233" ;
+    ex:author exd:author_009 ;
+    ex:genre exd:genre_history ;
+    ex:year 1973 ;
+    ex:published "1973-07-02"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_233 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_233 ex:timespan exd:span_233 .
+exd:book_234 a ex:Book ;
+    skos:prefLabel "Book 234" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_history ;
+    ex:year 1992 ;
+    ex:published "1992-03-23"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_234 a ex:Timespan ; ex:begin "1992-01-01"^^xsd:date ; ex:end "1993-12-31"^^xsd:date .
+exd:book_234 ex:timespan exd:span_234 .
+exd:book_235 a ex:Book ;
+    skos:prefLabel "Book 235" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_mystery ;
+    ex:year 1987 ;
+    ex:published "1987-08-06"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_235 a ex:Timespan ; ex:begin "1987-01-01"^^xsd:date ; ex:end "1989-12-31"^^xsd:date .
+exd:book_235 ex:timespan exd:span_235 .
+exd:book_236 a ex:Book ;
+    skos:prefLabel "Book 236" ;
+    ex:author exd:author_023 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2008 ;
+    ex:published "2008-11-14"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_236 a ex:Timespan ; ex:begin "2008-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_236 ex:timespan exd:span_236 .
+exd:book_237 a ex:Book ;
+    skos:prefLabel "Book 237" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1976 ;
+    ex:published "1976-08-17"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_237 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_237 ex:timespan exd:span_237 .
+exd:book_238 a ex:Book ;
+    skos:prefLabel "Book 238" ;
+    ex:author exd:author_027 ;
+    ex:genre exd:genre_cyberpunk ;
+    ex:year 2011 ;
+    ex:published "2011-06-16"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_238 a ex:Timespan ; ex:begin "2011-01-01"^^xsd:date ; ex:end "2013-12-31"^^xsd:date .
+exd:book_238 ex:timespan exd:span_238 .
+exd:book_239 a ex:Book ;
+    skos:prefLabel "Book 239" ;
+    ex:genre exd:genre_history ;
+    ex:year 2016 ;
+    ex:published "2016-10-28"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_239 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2021-12-31"^^xsd:date .
+exd:book_239 ex:timespan exd:span_239 .
+exd:book_240 a ex:Book ;
+    skos:prefLabel "Book 240" ;
+    ex:author exd:author_020 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2011 ;
+    ex:published "2011-04-18"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_240 a ex:Timespan ; ex:begin "2011-01-01"^^xsd:date ; ex:end "2019-12-31"^^xsd:date .
+exd:book_240 ex:timespan exd:span_240 .
+exd:book_241 a ex:Book ;
+    skos:prefLabel "Book 241" ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 2001 ;
+    ex:published "2001-08-06"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_241 a ex:Timespan ; ex:begin "2001-01-01"^^xsd:date ; ex:end "2008-12-31"^^xsd:date .
+exd:book_241 ex:timespan exd:span_241 .
+exd:book_242 a ex:Book ;
+    skos:prefLabel "Book 242" ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 2002 ;
+    ex:published "2002-08-11"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_242 a ex:Timespan ; ex:begin "2002-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_242 ex:timespan exd:span_242 .
+exd:book_243 a ex:Book ;
+    skos:prefLabel "Book 243" ;
+    ex:author exd:author_004 ;
+    ex:year 1973 ;
+    ex:published "1973-02-03"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_243 a ex:Timespan ; ex:begin "1973-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_243 ex:timespan exd:span_243 .
+exd:book_244 a ex:Book ;
+    skos:prefLabel "Book 244" ;
+    ex:author exd:author_004 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2000 ;
+    ex:published "2000-09-25"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_244 a ex:Timespan ; ex:begin "2000-01-01"^^xsd:date ; ex:end "2009-12-31"^^xsd:date .
+exd:book_244 ex:timespan exd:span_244 .
+exd:book_245 a ex:Book ;
+    skos:prefLabel "Book 245" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1981 ;
+    ex:published "1981-02-24"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_245 a ex:Timespan ; ex:begin "1981-01-01"^^xsd:date ; ex:end "1986-12-31"^^xsd:date .
+exd:book_245 ex:timespan exd:span_245 .
+exd:book_246 a ex:Book ;
+    skos:prefLabel "Book 246" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_nonfiction ;
+    ex:year 2001 ;
+    ex:published "2001-08-12"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_246 a ex:Timespan ; ex:begin "2001-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_246 ex:timespan exd:span_246 .
+exd:book_247 a ex:Book ;
+    skos:prefLabel "Book 247" ;
+    ex:author exd:author_013 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1968 ;
+    ex:published "1968-04-06"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_247 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1974-12-31"^^xsd:date .
+exd:book_247 ex:timespan exd:span_247 .
+exd:book_248 a ex:Book ;
+    skos:prefLabel "Book 248" ;
+    ex:author exd:author_029 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1976 ;
+    ex:published "1976-02-12"^^xsd:date ;
+    ex:location exd:place_002 .
+exd:span_248 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1977-12-31"^^xsd:date .
+exd:book_248 ex:timespan exd:span_248 .
+exd:book_249 a ex:Book ;
+    skos:prefLabel "Book 249" ;
+    ex:author exd:author_019 ;
+    ex:genre exd:genre_history ;
+    ex:year 2016 ;
+    ex:published "2016-07-03"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_249 a ex:Timespan ; ex:begin "2016-01-01"^^xsd:date ; ex:end "2019-12-31"^^xsd:date .
+exd:book_249 ex:timespan exd:span_249 .
+exd:book_250 a ex:Book ;
+    skos:prefLabel "Book 250" ;
+    ex:author exd:author_017 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1994 ;
+    ex:published "1994-09-16"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_250 a ex:Timespan ; ex:begin "1994-01-01"^^xsd:date ; ex:end "1998-12-31"^^xsd:date .
+exd:book_250 ex:timespan exd:span_250 .
+exd:book_251 a ex:Book ;
+    skos:prefLabel "Book 251" ;
+    ex:author exd:author_003 ;
+    ex:year 2000 ;
+    ex:published "2000-11-18"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_251 a ex:Timespan ; ex:begin "2000-01-01"^^xsd:date ; ex:end "2001-12-31"^^xsd:date .
+exd:book_251 ex:timespan exd:span_251 .
+exd:book_252 a ex:Book ;
+    skos:prefLabel "Book 252" ;
+    ex:author exd:author_012 ;
+    ex:year 1954 ;
+    ex:published "1954-08-05"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_252 a ex:Timespan ; ex:begin "1954-01-01"^^xsd:date ; ex:end "1961-12-31"^^xsd:date .
+exd:book_252 ex:timespan exd:span_252 .
+exd:book_253 a ex:Book ;
+    skos:prefLabel "Book 253" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1986 ;
+    ex:published "1986-12-04"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_253 a ex:Timespan ; ex:begin "1986-01-01"^^xsd:date ; ex:end "1989-12-31"^^xsd:date .
+exd:book_253 ex:timespan exd:span_253 .
+exd:book_254 a ex:Book ;
+    skos:prefLabel "Book 254" ;
+    ex:author exd:author_008 ;
+    ex:genre exd:genre_highfantasy ;
+    ex:year 1957 ;
+    ex:published "1957-10-24"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_254 a ex:Timespan ; ex:begin "1957-01-01"^^xsd:date ; ex:end "1967-12-31"^^xsd:date .
+exd:book_254 ex:timespan exd:span_254 .
+exd:book_255 a ex:Book ;
+    skos:prefLabel "Book 255" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_spaceopera ;
+    ex:year 1962 ;
+    ex:published "1962-06-03"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_255 a ex:Timespan ; ex:begin "1962-01-01"^^xsd:date ; ex:end "1968-12-31"^^xsd:date .
+exd:book_255 ex:timespan exd:span_255 .
+exd:book_256 a ex:Book ;
+    skos:prefLabel "Book 256" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1990 ;
+    ex:published "1990-03-01"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_256 a ex:Timespan ; ex:begin "1990-01-01"^^xsd:date ; ex:end "1999-12-31"^^xsd:date .
+exd:book_256 ex:timespan exd:span_256 .
+exd:book_257 a ex:Book ;
+    skos:prefLabel "Book 257" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_fantasy ;
+    ex:year 1981 ;
+    ex:published "1981-07-06"^^xsd:date ;
+    ex:location exd:place_005 .
+exd:span_257 a ex:Timespan ; ex:begin "1981-01-01"^^xsd:date ; ex:end "1983-12-31"^^xsd:date .
+exd:book_257 ex:timespan exd:span_257 .
+exd:book_258 a ex:Book ;
+    skos:prefLabel "Book 258" ;
+    ex:author exd:author_002 ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1979 ;
+    ex:published "1979-10-05"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_258 a ex:Timespan ; ex:begin "1979-01-01"^^xsd:date ; ex:end "1982-12-31"^^xsd:date .
+exd:book_258 ex:timespan exd:span_258 .
+exd:book_259 a ex:Book ;
+    skos:prefLabel "Book 259" ;
+    ex:author exd:author_030 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1964 ;
+    ex:published "1964-06-08"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_259 a ex:Timespan ; ex:begin "1964-01-01"^^xsd:date ; ex:end "1970-12-31"^^xsd:date .
+exd:book_259 ex:timespan exd:span_259 .
+exd:book_260 a ex:Book ;
+    skos:prefLabel "Book 260" ;
+    ex:author exd:author_021 ;
+    ex:genre exd:genre_science ;
+    ex:year 1954 ;
+    ex:published "1954-03-23"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_260 a ex:Timespan ; ex:begin "1954-01-01"^^xsd:date ; ex:end "1962-12-31"^^xsd:date .
+exd:book_260 ex:timespan exd:span_260 .
+exd:book_261 a ex:Book ;
+    skos:prefLabel "Book 261" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_romance ;
+    ex:year 2014 ;
+    ex:published "2014-04-06"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_261 a ex:Timespan ; ex:begin "2014-01-01"^^xsd:date ; ex:end "2020-12-31"^^xsd:date .
+exd:book_261 ex:timespan exd:span_261 .
+exd:book_262 a ex:Book ;
+    skos:prefLabel "Book 262" ;
+    ex:author exd:author_003 ;
+    ex:genre exd:genre_biography ;
+    ex:year 1966 ;
+    ex:published "1966-08-27"^^xsd:date ;
+    ex:location exd:place_003 .
+exd:span_262 a ex:Timespan ; ex:begin "1966-01-01"^^xsd:date ; ex:end "1971-12-31"^^xsd:date .
+exd:book_262 ex:timespan exd:span_262 .
+exd:book_263 a ex:Book ;
+    skos:prefLabel "Book 263" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_urbanfantasy ;
+    ex:year 2010 ;
+    ex:published "2010-02-02"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_263 a ex:Timespan ; ex:begin "2010-01-01"^^xsd:date ; ex:end "2018-12-31"^^xsd:date .
+exd:book_263 ex:timespan exd:span_263 .
+exd:book_264 a ex:Book ;
+    skos:prefLabel "Book 264" ;
+    ex:genre exd:genre_poetry ;
+    ex:year 1967 ;
+    ex:published "1967-10-11"^^xsd:date ;
+    ex:location exd:place_006 .
+exd:span_264 a ex:Timespan ; ex:begin "1967-01-01"^^xsd:date ; ex:end "1969-12-31"^^xsd:date .
+exd:book_264 ex:timespan exd:span_264 .
+exd:book_265 a ex:Book ;
+    skos:prefLabel "Book 265" ;
+    ex:author exd:author_007 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 2003 ;
+    ex:published "2003-05-19"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_265 a ex:Timespan ; ex:begin "2003-01-01"^^xsd:date ; ex:end "2010-12-31"^^xsd:date .
+exd:book_265 ex:timespan exd:span_265 .
+exd:book_266 a ex:Book ;
+    skos:prefLabel "Book 266" ;
+    ex:author exd:author_010 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1968 ;
+    ex:published "1968-11-16"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_266 a ex:Timespan ; ex:begin "1968-01-01"^^xsd:date ; ex:end "1976-12-31"^^xsd:date .
+exd:book_266 ex:timespan exd:span_266 .
+exd:book_267 a ex:Book ;
+    skos:prefLabel "Book 267" ;
+    ex:author exd:author_006 ;
+    ex:genre exd:genre_fiction ;
+    ex:year 1976 ;
+    ex:published "1976-08-02"^^xsd:date ;
+    ex:location exd:place_008 .
+exd:span_267 a ex:Timespan ; ex:begin "1976-01-01"^^xsd:date ; ex:end "1984-12-31"^^xsd:date .
+exd:book_267 ex:timespan exd:span_267 .
+exd:book_268 a ex:Book ;
+    skos:prefLabel "Book 268" ;
+    ex:author exd:author_002 ;
+    ex:year 1959 ;
+    ex:published "1959-03-09"^^xsd:date ;
+    ex:location exd:place_001 .
+exd:span_268 a ex:Timespan ; ex:begin "1959-01-01"^^xsd:date ; ex:end "1966-12-31"^^xsd:date .
+exd:book_268 ex:timespan exd:span_268 .
+exd:book_269 a ex:Book ;
+    skos:prefLabel "Book 269" ;
+    ex:author exd:author_015 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1963 ;
+    ex:published "1963-10-21"^^xsd:date ;
+    ex:location exd:place_007 .
+exd:span_269 a ex:Timespan ; ex:begin "1963-01-01"^^xsd:date ; ex:end "1973-12-31"^^xsd:date .
+exd:book_269 ex:timespan exd:span_269 .
+exd:book_270 a ex:Book ;
+    skos:prefLabel "Book 270" ;
+    ex:author exd:author_001 ;
+    ex:genre exd:genre_historical ;
+    ex:year 1988 ;
+    ex:published "1988-03-03"^^xsd:date ;
+    ex:location exd:place_004 .
+exd:span_270 a ex:Timespan ; ex:begin "1988-01-01"^^xsd:date ; ex:end "1997-12-31"^^xsd:date .
+exd:book_270 ex:timespan exd:span_270 .

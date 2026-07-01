@@ -1,0 +1,36 @@
+# sampo template: instanceQuery (SparqlQueriesGeneral.js) — detail page for one resource.
+# Features: BIND(<uri> AS ?id), UNION property block, double-underscore vars.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT * {
+  BIND(exd:book_001 as ?id)
+  {
+    ?id skos:prefLabel ?prefLabel__id .
+  }
+  UNION
+  {
+    ?id ex:author ?author__id .
+    ?author__id skos:prefLabel ?author__prefLabel .
+  }
+  UNION
+  {
+    ?id ex:genre ?genre__id .
+    ?genre__id skos:prefLabel ?genre__prefLabel .
+  }
+  UNION
+  {
+    ?id ex:year ?year__id .
+  }
+  UNION
+  {
+    ?id ex:published ?published__id .
+  }
+  UNION
+  {
+    ?id ex:location ?location__id .
+    ?location__id skos:prefLabel ?location__prefLabel .
+  }
+}

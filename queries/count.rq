@@ -1,0 +1,12 @@
+# sampo template: countQuery (SparqlQueriesGeneral.js)
+# Shape: total result count. Features: COUNT(DISTINCT), VALUES.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}

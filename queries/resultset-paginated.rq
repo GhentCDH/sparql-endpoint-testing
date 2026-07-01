@@ -1,0 +1,46 @@
+# sampo template: facetResultSetQuery (SparqlQueriesGeneral.js)
+# Shape: one page of table results + a <RESULT_SET_PROPERTIES> UNION block.
+# Features: nested sub-SELECT, ORDER BY (!BOUND ...), LIMIT/OFFSET, FILTER(BOUND),
+#           UNION, double-underscore property vars, CONCAT/REPLACE/STR.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT *
+WHERE {
+  {
+    # score and literal are used only for Jena full text index
+    SELECT DISTINCT ?id ?score ?literal {
+      VALUES ?facetClass { ex:Book }
+      ?id a ?facetClass .
+      OPTIONAL { ?id skos:prefLabel ?orderBy }
+    }
+    ORDER BY (!BOUND(?orderBy)) ?orderBy
+    LIMIT 10 OFFSET 0
+  }
+  FILTER(BOUND(?id))
+  {
+    ?id skos:prefLabel ?prefLabel__id .
+    BIND(?prefLabel__id AS ?prefLabel__prefLabel)
+    # NOTE: sampo's config emits this REPLACE with a backslash-escaped slash ("^.*\\/(.+)",
+    # i.e. \/ in the wire query). Every strict SPARQL 1.1 parser here (Fuseki, Oxigraph,
+    # QLever, Comunica, Virtuoso) REJECTS \/ as a bad string escape — a real portability
+    # gap. The slash needs no escaping, so the portable form is "^.*/(.+)".
+    BIND(CONCAT("/books/page/", REPLACE(STR(?id), "^.*/(.+)", "$1")) AS ?prefLabel__dataProviderUrl)
+  }
+  UNION
+  {
+    ?id ex:author ?author__id .
+    ?author__id skos:prefLabel ?author__prefLabel .
+  }
+  UNION
+  {
+    ?id ex:genre ?genre__id .
+    ?genre__id skos:prefLabel ?genre__prefLabel .
+  }
+  UNION
+  {
+    ?id ex:year ?year__id .
+  }
+}

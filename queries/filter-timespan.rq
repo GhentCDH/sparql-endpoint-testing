@@ -1,0 +1,21 @@
+# sampo filter: timespanFilter (Filters.js). Plain SPARQL 1.1.
+# Counts books whose [begin,end] timespan overlaps the selected range 1990..2000.
+# Features: BIND typed date literals, compound FILTER with date comparisons.
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  ?id ex:timespan ?tspan .
+  ?tspan ex:begin ?startA ;
+         ex:end ?endA .
+  BIND("1990-01-01"^^xsd:date as ?startB)
+  BIND("2000-12-31"^^xsd:date as ?endB)
+  FILTER(
+    (?startA <= ?endB) && (?endA >= ?startB) && (?startA <= ?endA)
+  )
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}

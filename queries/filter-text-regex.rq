@@ -1,0 +1,14 @@
+# sampo filter: textFilter, regex mode (Filters.js). Plain SPARQL 1.1.
+# Features: REGEX(STR(?x), "...", "i").
+PREFIX ex:   <http://example.org/ontology#>
+PREFIX exd:  <http://example.org/data/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  ?id skos:prefLabel ?regexTarget .
+  FILTER(REGEX(STR(?regexTarget), "Book 01", "i"))
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}

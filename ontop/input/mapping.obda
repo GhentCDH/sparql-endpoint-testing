@@ -1,0 +1,43 @@
+[PrefixDeclaration]
+ex:             http://example.org/ontology#
+exd:            http://example.org/data/
+skos:           http://www.w3.org/2004/02/skos/core#
+geo:            http://www.w3.org/2003/01/geo/wgs84_pos#
+rdfs:           http://www.w3.org/2000/01/rdf-schema#
+xsd:            http://www.w3.org/2001/XMLSchema#
+
+[MappingDeclaration] @collection [[
+
+mappingId   books
+target      exd:book_{id} a ex:Book ; skos:prefLabel {label} ; ex:year {year}^^xsd:integer ; ex:published {published}^^xsd:date ; ex:location exd:place_{place} ; ex:timespan exd:span_{id} .
+source      SELECT id, label, year, published, place FROM books
+
+mappingId   book-author
+target      exd:book_{id} ex:author exd:author_{author} .
+source      SELECT id, author FROM books WHERE author IS NOT NULL
+
+mappingId   book-genre
+target      exd:book_{id} ex:genre exd:genre_{genre} .
+source      SELECT id, genre FROM books WHERE genre IS NOT NULL
+
+mappingId   timespans
+target      exd:span_{id} a ex:Timespan ; ex:begin {span_begin}^^xsd:date ; ex:end {span_end}^^xsd:date .
+source      SELECT id, span_begin, span_end FROM books
+
+mappingId   authors
+target      exd:author_{id} a ex:Author ; skos:prefLabel {label} .
+source      SELECT id, label FROM authors
+
+mappingId   genres
+target      exd:genre_{id} a ex:Genre ; skos:prefLabel {label} .
+source      SELECT id, label FROM genres
+
+mappingId   genre-broader
+target      exd:genre_{id} skos:broader exd:genre_{broader} .
+source      SELECT id, broader FROM genres WHERE broader IS NOT NULL
+
+mappingId   places
+target      exd:place_{id} a ex:Place ; skos:prefLabel {label} ; geo:lat {lat}^^xsd:decimal ; geo:long {long}^^xsd:decimal .
+source      SELECT id, label, lat, long FROM places
+
+]]

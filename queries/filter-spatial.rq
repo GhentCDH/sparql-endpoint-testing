@@ -1,0 +1,16 @@
+# sampo filter: spatialFilter (Filters.js). VENDOR-ONLY.
+# Uses the Apache Jena spatial:withinBox operator (latMin lonMin latMax lonMax limit) —
+# requires a jena-spatial index (NOT configured here), so it is expected to FAIL on every
+# engine in this harness. Present to document the portability gap.
+PREFIX ex:      <http://example.org/ontology#>
+PREFIX exd:     <http://example.org/data/>
+PREFIX spatial: <http://jena.apache.org/spatial#>
+PREFIX xsd:     <http://www.w3.org/2001/XMLSchema#>
+
+SELECT (COUNT(DISTINCT ?id) as ?count)
+WHERE {
+  ?place spatial:withinBox (48.0 -1.0 53.0 14.0 1000000) .
+  ?id ex:location ?place .
+  VALUES ?facetClass { ex:Book }
+  ?id a ?facetClass .
+}
